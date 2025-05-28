@@ -1,0 +1,83 @@
+import { Box, Card, CardBody, CardHeader, Grid, GridItem, HStack, IconButton, Select, Text } from '@chakra-ui/react'
+import React from 'react'
+import { BsPin } from "react-icons/bs";
+import { IoCheckmarkDone } from 'react-icons/io5';
+import { IoMdOptions } from "react-icons/io";
+import MapWithAccordion from '../../components/MapWithAccordion'
+import CameraInfo from '../ui/cameraInfo'
+
+const LocationCard = () => {
+  return (
+    <Card variant={'outline'} height={'389px'} borderRadius={'15px'}>
+      <CardHeader>
+        <HStack w={'100%'} justifyContent={'space-between'}>
+          <HStack>
+            <HStack>
+              <BsPin fontSize={'20px'} />
+              <Text textStyle={'titleText'} fontSize={'18px'} lineHeight={'38px'}>منطقه پونه</Text>
+            </HStack>
+            <HStack>
+              <Box
+                boxSize="40px"
+                bg="green.400"
+                borderRadius="full"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                color="white"
+                height={'8px'}
+                width={'8px'}
+              />
+              <Text fontSize={'10px'}>فعال: ۴</Text>
+              <Box
+                boxSize="40px"
+                bg="red.400"
+                borderRadius="full"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                color="white"
+                height={'8px'}
+                width={'8px'}
+              />
+              <Text fontSize={'10px'}>غیرفعال: ۲۲</Text>
+              <Box
+                boxSize="40px"
+                bg="yellow.400"
+                borderRadius="full"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                color="white"
+                height={'8px'}
+                width={'8px'}
+              />
+              <Text fontSize={'10px'}>هشداردار: ۲</Text>
+            </HStack>
+          </HStack>
+          <HStack>
+            <Select dir='ltr'>
+              <option>گزینه 1</option>
+              <option>گزینه 2</option>
+              <option>گزینه 2</option>
+            </Select>
+            <IconButton icon={<IoMdOptions />} colorScheme='gray' />
+          </HStack>
+        </HStack>
+      </CardHeader>
+      <CardBody>
+        <Grid templateColumns='repeat(3, 1fr)' gap={6}>
+          <GridItem w='100%' colSpan={2}>
+            <MapWithAccordion />
+          </GridItem>
+          <GridItem w='100%' >
+            <CameraInfo />
+          </GridItem>
+
+        </Grid>
+      </CardBody>
+    </Card>
+  )
+}
+
+export default LocationCard

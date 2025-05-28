@@ -1,0 +1,69 @@
+import { Badge, Box, Card, CardBody, CardHeader, HStack, Text, VStack } from '@chakra-ui/react'
+import React from 'react'
+import { HiOutlineBellAlert } from 'react-icons/hi2';
+import { IoCamera } from 'react-icons/io5';
+import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
+import { BsCameraVideo } from "react-icons/bs";
+import { CiLocationOn } from "react-icons/ci";
+
+const CameraInfo = () => {
+  return (
+    <Card height={'100%'} variant={'outline'} borderRadius={'15px'}>
+      <CardHeader as={HStack} w={'100%'} justifyContent={'space-between'} padding={'16px'}>
+        <HStack alignItems={'center'} justifyContent={'center'}>
+          <HiOutlineBellAlert fontSize={'20px'} />
+          <Text textStyle={'titleText'} fontSize={'12px'} lineHeight={'38px'}>رویدادهای اخیر</Text>
+        </HStack>
+        <MdOutlineKeyboardArrowLeft fontSize={'20px'} />
+      </CardHeader>
+      <CardBody as={VStack}>
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>نام دوربین</Text>
+          <HStack>
+            <BsCameraVideo />
+            <Text fontWeight={'400'} fontSize={'11px'}>دوربین شماره یک</Text>
+            <Badge colorScheme='green' borderRadius={'15px'}>
+              <HStack>
+                <Box
+                  boxSize="40px"
+                  bg="green.400"
+                  borderRadius="full"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  color="white"
+                  height={'8px'}
+                  width={'8px'}
+                />
+                <Text color={'#1FC16B'}>فعال</Text>
+              </HStack>
+            </Badge>
+          </HStack>
+        </VStack>
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>نام منطقه</Text>
+          <HStack>
+            <CiLocationOn />
+            <Text fontWeight={'400'} fontSize={'11px'}>منطقه امیرکبیر</Text>
+          </HStack>
+        </VStack>
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>زمان آخرین فعالیت</Text>
+          <HStack>
+            <BsCameraVideo />
+            <Text fontWeight={'400'} fontSize={'11px'}>دو روز پیش . ۲۲:۴۵</Text>
+          </HStack>
+        </VStack>
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>زمان آخرین هشدار</Text>
+          <HStack>
+            <BsCameraVideo />
+            <Text fontWeight={'400'} fontSize={'11px'}>دو روز پیش . ۲۲:۴۵</Text>
+          </HStack>
+        </VStack>
+      </CardBody>
+    </Card>
+  )
+}
+
+export default CameraInfo
