@@ -3,7 +3,7 @@ import React from 'react'
 
 const CardBar = ({bgcolor}) => {
   return (
-    <Card w={'251px'}  borderRadius={'15px'} bgColor={bgcolor} border={'1px'} borderColor={'white'}>
+    <Card  borderRadius={'15px'} bgColor={bgcolor} border={'1px'} borderColor={'white'}>
       <CardHeader>
         <Text fontWeight={'700'} fontSize={'18px'}>دوربین های فعال</Text>
       </CardHeader>
