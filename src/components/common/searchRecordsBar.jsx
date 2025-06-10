@@ -1,0 +1,46 @@
+import { HStack, IconButton, Input, InputGroup, InputLeftElement, InputRightElement, Select } from '@chakra-ui/react'
+import React, { useState } from 'react'
+import { IoSearch } from 'react-icons/io5'
+import { BsApp } from "react-icons/bs";
+import { IoGridOutline } from "react-icons/io5";
+import { IoAppsOutline } from "react-icons/io5";
+import { IoKeypadOutline } from "react-icons/io5";
+import JalaliDatePicker from '../common/JalaliDatePicker'
+
+const SearchRecordsBar = ({ filters, setFilters }) => {
+
+  const [date, setDate] = useState();
+
+
+  return (
+    <HStack w={'100%'} justifyContent={'space-between'}>
+      <HStack w={'100%'}>
+        <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
+          <option>منطقه 1</option>
+          <option>منطقه 2</option>
+          <option>منطقه 3</option>
+          <option>منطقه 4</option>
+        </Select>
+        <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
+          <option>دوربین</option>
+          <option>دوربین</option>
+          <option>دوربین</option>
+          <option>دوربین</option>
+        </Select>
+        <JalaliDatePicker value={date} onChange={setDate} />
+
+      </HStack>
+      <HStack>
+        <InputGroup w={'300px'} >
+          <InputRightElement
+            pointerEvents="none"
+            children={<IoSearch color="#A3A3A3" fontSize={'20px'} />}
+          />
+          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} />
+        </InputGroup>
+      </HStack>
+    </HStack>
+  )
+}
+
+export default SearchRecordsBar

@@ -1,17 +1,28 @@
 import { Box, Text, VStack, HStack, Icon } from '@chakra-ui/react'
 import React from 'react'
 import { MdHome, MdInfo, MdSettings } from 'react-icons/md'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const MenuList = ({ item }) => {
+
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const handleClickLink = (link) => {
+    console.log(location.pathname)
+    navigate(link)
+  }
+
   return (
-    <Box>
+    <Box >
       <Text fontSize="sm" fontWeight="bold" color="#A3A3A3" pr={'25px'} my={'5px'}>
         {item?.title}
       </Text>
 
-      <VStack spacing={'4px'} align="stretch">
-        {item?.list.map(({ label, icon }) => (
+      <VStack spacing={'4px'} align="stretch" position={'relative'}>
+        {item?.list.map(({ label, icon, link }) => (
           <HStack
+            onClick={e => handleClickLink(link)}
             as="button"
             border={'none'}
             px={3}
@@ -20,10 +31,12 @@ const MenuList = ({ item }) => {
             borderRadius="md"
             spacing={3}
             _hover={{ bg: 'gray.100' }}
+            _focus={{outline:'none'}}
             align="center"
             height={'36px'}
             width={'232px'}
           >
+            {location.pathname == link && <Box w={'4px'} height={'20px'} bgColor={'blue.500'} position={'absolute'} right={0} borderTopLeftRadius={'4px'} borderBottomLeftRadius={'4px'} />}
             <Icon as={icon} color="gray.600" boxSize={5} />
             <Text fontSize="sm" color="gray.800">{label}</Text>
           </HStack>

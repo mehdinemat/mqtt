@@ -1,0 +1,19 @@
+import { Box, Button, Center, HStack, Text, VStack } from '@chakra-ui/react'
+import React from 'react'
+
+const NoStream = () => {
+  return (
+    <Box as={Center} padding={'10px'} py={'30px'} height={'100%'} bgColor={'gray.50'} borderBottomLeftRadius={'15px'}
+      borderBottomRightRadius={'15px'}>
+      <VStack justifyContent={'space-between'} height={'100%'}>
+        <VStack>
+          <Text fontSize={'15px'} color={'gray.900'} fontWeight={'700'}>تصویری موجود نیست</Text>
+          <Text textAlign={'center'} fontSize={'10px'} color={'gray.600'} fontWeight={'500'}>این دوربین تاکنون هیچ ویدیو یا تصویری آپلود نکرده است. مطمئن شوید که به درستی پیکربندی شده است.</Text>
+        </VStack>
+        <Button>مدیریت دوربین</Button>
+      </VStack>
+    </Box>
+  )
+}
+
+export default NoStream

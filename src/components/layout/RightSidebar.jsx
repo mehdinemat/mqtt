@@ -19,10 +19,10 @@ const list = [
   {
     title: 'نظارت',
     list: [
-      { icon: RxDashboard, label: 'داشبورد' },
-      { icon: IoPlayOutline, label: 'پخش زنده' },
-      { icon: PiWallThin, label: 'دیوار ویدیویی' },
-      { icon: BsRecord2, label: 'ضبط ها' },
+      { icon: RxDashboard, label: 'داشبورد'  , link:'/'},
+      { icon: IoPlayOutline, label: 'پخش زنده'  , link:'/live'},
+      { icon: PiWallThin, label: 'دیوار ویدیویی' , link:'/wall' },
+      { icon: BsRecord2, label: 'ضبط ها' , link:'/records' },
       { icon: CiCalendarDate, label: 'نمای کلی روز' },
       { icon: GrStorage, label: 'ذخیره سازی' },
       { icon: IoEyeOutline, label: 'گزارش گیری' }

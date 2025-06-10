@@ -10,6 +10,35 @@ body {
   font-family: 'Estedad ', sans-serif;
 }
 
+.rmdp-selected span {
+  border-radius: 4px !important;
+  /* square with slightly rounded corners */
+  background-color: #335CFF !important;
+  /* teal.500 or your preferred color */
+  color: white !important;
+}
+
+.rmdp-week-day {
+  color: #D5D5D6 !important;
+  font-size: 10px !important;
+}
+
+.rmdp-day span {
+  /* color: #6A6A6D !important; */
+}
+
+.rmdp-shadow {
+  box-shadow: 0px 0px 2px #8798ad !important;
+}
+
+.rmdp-wrapper {
+  border-radius: 10px !important;
+}
+.rmdp-header div{
+  background-color: #F7F7F7 !important;
+  padding: 3px !important;
+}
+
 /* .leaflet-control-zoom {
   background: transparent;
   border: none;
@@ -44,17 +73,18 @@ body {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-direction: rtl;
+  direction: rtl;
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
-width: 100%;
+  width: 100%;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-#root{
+
+#root {
   width: 100%;
 }
 
@@ -63,6 +93,7 @@ a {
   color: #646cff;
   text-decoration: inherit;
 }
+
 a:hover {
   color: #535bf2;
 }
@@ -91,9 +122,11 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
+
 button:hover {
   border-color: #646cff;
 }
+
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
@@ -104,9 +137,11 @@ button:focus-visible {
     color: #213547;
     background-color: #ffffff;
   }
+
   a:hover {
     color: #747bff;
   }
+
   button {
     background-color: #f9f9f9;
   }
