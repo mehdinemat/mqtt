@@ -9,7 +9,7 @@ import Records from './pages/records'
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
 import { QueryParamProvider } from 'use-query-params';
 import Wall from './pages/wall'
-import { HStack } from '@chakra-ui/react'
+import { Button, HStack, Input, useDisclosure } from '@chakra-ui/react'
 import { SWRConfig } from 'swr'
 import { baseUrl } from './lib/api'
 import Cameras from './pages/cameras'
@@ -26,9 +26,12 @@ const fetcher = (url) =>
     return res.json()
   })
 
-const App = () => (
+const App = () => {
 
-  <SWRConfig value={{ fetcher }}>
+    const { isOpen:isOpenEditCamera, onOpen:onOpenEditCamera, onClose:onCloseEditCamera } = useDisclosure()
+
+
+ return <SWRConfig value={{ fetcher }}>
     <Router>
       <QueryParamProvider adapter={ReactRouter6Adapter}>
 
@@ -61,8 +64,7 @@ const App = () => (
           <Route
             path="/wall"
             element={
-              <MainLayout title={'Home'} header={() =>
-                <HStack>
+              <MainLayout title={'Home'} header={<HStack>
                   <Input />
                   <Button>اضافه کردن دیوار</Button>
                 </HStack>
@@ -74,8 +76,7 @@ const App = () => (
           <Route
             path="/cameras"
             element={
-              <MainLayout title={'Home'} header={() =>
-                <HStack>
+              <MainLayout title={'Home'} header={<HStack>
                   <Input />
                   <Button>اضافه کردن دیوار</Button>
                 </HStack>
@@ -87,12 +88,11 @@ const App = () => (
           <Route
             path="/cameras_details"
             element={
-              <MainLayout title={'Home'} header={() =>
-                <HStack>
-                  <Input />
-                  <Button>اضافه کردن دیوار</Button>
+              <MainLayout title={'Home'} header={<HStack w={'100%'}  justifyContent={'end'}>
+                  <Button colorScheme='blue' onClick={onOpenEditCamera}>ادیت کردن دوربین</Button>
+                  <Button variant={'outline'}>دوربین بی صدا</Button>
                 </HStack>
-              }>
+              } isOpenEditCamera={isOpenEditCamera} onCloseEditCamera={onCloseEditCamera}>
                 <CamerasDeatils />
               </MainLayout>
             }
@@ -113,6 +113,6 @@ const App = () => (
     </Router>
   </SWRConfig>
 
-)
+}
 
 export default App

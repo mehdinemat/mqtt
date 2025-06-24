@@ -9,37 +9,93 @@ const CamerasDetailsCards = () => {
       </CardHeader>
       <CardBody>
         <VStack w={'100%'} alignItems={'start'} >
-          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام منطقه</Text>
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام</Text>
           <HStack>
-            <Text fontWeight={'400'} fontSize={'14px'}>'ffdfd</Text>
+            <Text fontWeight={'400'} fontSize={'14px'}>دوربین ۱۱</Text>
           </HStack>
         </VStack>
         <Divider my={'5px'} />
         <VStack w={'100%'} alignItems={'start'} >
-          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام منطقه</Text>
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>ID</Text>
           <HStack>
-            <Text fontWeight={'400'} fontSize={'14px'}>'ffdfd</Text>
+            <Text fontWeight={'400'} fontSize={'14px'}>UmNAZkELqHYquBNGgZyTaEBqLlBqUv</Text>
           </HStack>
         </VStack>
         <Divider my={'5px'} />
         <VStack w={'100%'} alignItems={'start'} >
-          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام منطقه</Text>
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>بیشترین فعالیت</Text>
           <HStack>
-            <Text fontWeight={'400'} fontSize={'14px'}>'ffdfd</Text>
+            <Text fontWeight={'400'} fontSize={'14px'}>۱ هفته</Text>
           </HStack>
         </VStack>
         <Divider my={'5px'} />
         <VStack w={'100%'} alignItems={'start'} >
-          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام منطقه</Text>
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>توضیحات</Text>
           <HStack>
-            <Text fontWeight={'400'} fontSize={'14px'}>'ffdfd</Text>
+            <Text fontWeight={'400'} fontSize={'14px'}>این دوربین تا به این تاریخ دچار مشکل فنی نشده است.</Text>
           </HStack>
         </VStack>
         <Divider my={'5px'} />
         <VStack w={'100%'} alignItems={'start'} >
-          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام منطقه</Text>
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>زمان بوت</Text>
           <HStack>
-            <Text fontWeight={'400'} fontSize={'14px'}>'ffdfd</Text>
+            <Text fontWeight={'400'} fontSize={'14px'}>۱ هفته</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>آخرین بارگذاری</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>۱ هفته</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>آخرین فعالیت</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>دوربین ۱۱ - ۴۵۸۳۲۶</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نام میزبان</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>دوربین ۱۱ -5855487789-zqgx5</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>ساخت</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>x86_64</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>نسخه فعلی</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>3.3.5</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>انتشار</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>3a984f1</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>MAC</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>x86_64</Text>
+          </HStack>
+        </VStack>
+        <Divider my={'5px'} />
+        <VStack w={'100%'} alignItems={'start'} >
+          <Text fontWeight={'400'} fontSize={'12px'} color={'gray.600'}>IP</Text>
+          <HStack>
+            <Text fontWeight={'400'} fontSize={'14px'}>127.0.0.1/8</Text>
           </HStack>
         </VStack>
       </CardBody>
