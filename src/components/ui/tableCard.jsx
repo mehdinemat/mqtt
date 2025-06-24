@@ -15,11 +15,20 @@ import {
   HStack,
   Text,
   Divider,
+  IconButton,
 } from '@chakra-ui/react'
 import { GoDeviceCameraVideo } from "react-icons/go";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
+import { useNavigate } from 'react-router-dom';
 
-const TableCard = () => {
+const TableCard = ({ data }) => {
+
+  const navigate = useNavigate()
+
+  const handleViewCameraClick = () => {
+    navigate('/cameras')
+  }
+
   return (
     <TableContainer as={Card} variant={'outline'} minHeight={'346px'} borderRadius={'15px'}>
       <CardHeader as={HStack} w={'100%'} justifyContent={'space-between'}>
@@ -27,34 +36,28 @@ const TableCard = () => {
           <GoDeviceCameraVideo fontSize={'20px'} />
           <Text textStyle={'titleText'} fontSize={'18px'} lineHeight={'38px'}>دوربین ها</Text>
         </HStack>
-        <MdOutlineKeyboardArrowLeft fontSize={'20px'} />
+        <IconButton icon={<MdOutlineKeyboardArrowLeft />} fontSize={'20px'} onClick={e => handleViewCameraClick()} colorScheme='gray' variant={'ghost'} />
       </CardHeader>
       <Divider />
 
       <Table variant='simple'>
         <Thead>
           <Tr>
-            <Th>To convert</Th>
-            <Th>into</Th>
-            <Th isNumeric>multiply by</Th>
+            <Th>درایو</Th>
+            <Th>آخرین زمان آنلاین</Th>
+            <Th >مدت زمان فعال بودن</Th>
           </Tr>
         </Thead>
         <Tbody>
-          <Tr>
-            <Td>inches</Td>
-            <Td>millimetres (mm)</Td>
-            <Td isNumeric>25.4</Td>
-          </Tr>
-          <Tr>
-            <Td>feet</Td>
-            <Td>centimetres (cm)</Td>
-            <Td isNumeric>30.48</Td>
-          </Tr>
-          <Tr>
-            <Td>yards</Td>
-            <Td>metres (m)</Td>
-            <Td isNumeric>0.91444</Td>
-          </Tr>
+          {
+            data?.map((item) => (
+              <Tr>
+                <Td>{item?.analytics?.[0]?.cameraname}</Td>
+                <Td>millimetres (mm)</Td>
+                <Td >{item?.analytics?.[0]?.uptime}</Td>
+              </Tr>
+            ))
+          }
         </Tbody>
       </Table>
     </TableContainer>

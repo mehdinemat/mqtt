@@ -28,17 +28,18 @@ const locations = [
   },
 ];
 
-const MapWithAccordion = () => {
+const MapWithAccordion = ({ data }) => {
+  console.log(data?.address?.geometry?.location?.lat)
   return (
     <Box height="280px" width="100%" borderRadius={'15px'} overflow={'hidden'}>
-      <MapContainer center={[51.505, -0.09]} zoom={13} style={{ height: "100%", width: "100%" }}>
+      <MapContainer center={[data?.address?.geometry?.location?.lat, data?.address?.geometry?.location?.lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
         <TileLayer
           attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
         {locations.map((loc, index) => (
-          <Marker key={index} position={loc.position}>
+          <Marker key={index} position={[data?.address?.geometry?.location?.lat, data?.address?.geometry?.location?.lng]}>
             <Popup>
               <Accordion allowToggle>
                 <AccordionItem>

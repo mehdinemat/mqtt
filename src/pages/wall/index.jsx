@@ -7,6 +7,7 @@ import { FiEdit2 } from "react-icons/fi";
 import { IoEyeOutline } from "react-icons/io5";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { PiTrashSimpleLight } from 'react-icons/pi';
+import useSWR from 'swr';
 
 const header = [
   { label: 'نام', key: 'name' },
@@ -41,9 +42,12 @@ const tableList = [
   },
 ]
 const Index = () => {
+
+  const { data: dataWall, isLoading: isLoadingWall } = useSWR(`videowalls`)
+
   return (
     <div>
-      <SimpleTable header={header} tableList={tableList} />
+      <SimpleTable header={header} tableList={tableList} data={dataWall?.data} />
     </div>
   )
 }

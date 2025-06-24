@@ -6,7 +6,7 @@ import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
 import { BsCameraVideo } from "react-icons/bs";
 import { CiLocationOn } from "react-icons/ci";
 
-const CameraInfo = () => {
+const CameraInfo = ({ data }) => {
   return (
     <Card height={'100%'} variant={'outline'} borderRadius={'15px'}>
       <CardHeader as={HStack} w={'100%'} justifyContent={'space-between'} padding={'16px'}>
@@ -21,7 +21,7 @@ const CameraInfo = () => {
           <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>نام دوربین</Text>
           <HStack>
             <BsCameraVideo />
-            <Text fontWeight={'400'} fontSize={'11px'}>دوربین شماره یک</Text>
+            <Text fontWeight={'400'} fontSize={'11px'}>{data?.name}</Text>
             <Badge colorScheme='green' borderRadius={'15px'}>
               <HStack>
                 <Box
@@ -44,21 +44,21 @@ const CameraInfo = () => {
           <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>نام منطقه</Text>
           <HStack>
             <CiLocationOn />
-            <Text fontWeight={'400'} fontSize={'11px'}>منطقه امیرکبیر</Text>
+            <Text fontWeight={'400'} fontSize={'11px'}>{data?.address?.region}</Text>
           </HStack>
         </VStack>
         <VStack w={'100%'} alignItems={'start'} >
           <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>زمان آخرین فعالیت</Text>
           <HStack>
             <BsCameraVideo />
-            <Text fontWeight={'400'} fontSize={'11px'}>دو روز پیش . ۲۲:۴۵</Text>
+            <Text fontWeight={'400'} fontSize={'11px'}>{data?.created_time}</Text>
           </HStack>
         </VStack>
         <VStack w={'100%'} alignItems={'start'} >
           <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>زمان آخرین هشدار</Text>
           <HStack>
             <BsCameraVideo />
-            <Text fontWeight={'400'} fontSize={'11px'}>دو روز پیش . ۲۲:۴۵</Text>
+            <Text fontWeight={'400'} fontSize={'11px'}>{data?.updated_time}</Text>
           </HStack>
         </VStack>
       </CardBody>

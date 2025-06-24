@@ -11,11 +11,14 @@ import { QueryParamProvider } from 'use-query-params';
 import Wall from './pages/wall'
 import { HStack } from '@chakra-ui/react'
 import { SWRConfig } from 'swr'
+import { baseUrl } from './lib/api'
+import Cameras from './pages/cameras'
+import CamerasDeatils from './pages/cameras_details'
 
 const fetcher = (url) =>
-  fetch(url, {
+  fetch(baseUrl + url, {
     headers: {
-      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NDk2NTcxODgsIm9yaWdfaWF0IjoxNzQ5NTcwNzg4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.WyaGvHIyClROjSCsgutOlMZCIY1a9lSfRIYf1Ql9QEk`,
+      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTA4MzA0NzcsIm9yaWdfaWF0IjoxNzUwNzQ0MDc3LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.ZsOEYYJU9pc19uOTsIQMqBfBCapmpjZaMz_HO3rTljU`,
       'Content-Type': 'application/json',
     },
   }).then((res) => {
@@ -65,6 +68,32 @@ const App = () => (
                 </HStack>
               }>
                 <Wall />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/cameras"
+            element={
+              <MainLayout title={'Home'} header={() =>
+                <HStack>
+                  <Input />
+                  <Button>اضافه کردن دیوار</Button>
+                </HStack>
+              }>
+                <Cameras />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/cameras_details"
+            element={
+              <MainLayout title={'Home'} header={() =>
+                <HStack>
+                  <Input />
+                  <Button>اضافه کردن دیوار</Button>
+                </HStack>
+              }>
+                <CamerasDeatils />
               </MainLayout>
             }
           />

@@ -6,7 +6,8 @@ import { IoMdOptions } from "react-icons/io";
 import MapWithAccordion from '../../components/MapWithAccordion'
 import CameraInfo from '../ui/cameraInfo'
 
-const LocationCard = () => {
+const LocationCard = ({ data }) => {
+  console.log(data)
   return (
     <Card variant={'outline'} height={'389px'} borderRadius={'15px'}>
       <CardHeader>
@@ -68,10 +69,10 @@ const LocationCard = () => {
       <CardBody>
         <Grid templateColumns='repeat(3, 1fr)' gap={6}>
           <GridItem w='100%' colSpan={2}>
-            <MapWithAccordion />
+            {data?.address?.geometry?.location?.lat && <MapWithAccordion data={data} />}
           </GridItem>
           <GridItem w='100%' >
-            <CameraInfo />
+            <CameraInfo data={data} />
           </GridItem>
 
         </Grid>

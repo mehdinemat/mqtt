@@ -18,12 +18,12 @@ import { useState } from "react";
 import { IoAdd } from "react-icons/io5";
 import { CiSearch } from "react-icons/ci";
 
-const options = ["منطقه ونک", "منطقه ونک", "منطقه ونک", "منطقه ونک", "منطقه ونک", "منطقه ونک"];
 
-export default function MultiSelectAlwaysOpen() {
+export default function MultiSelectAlwaysOpen({ data }) {
   const [selectedItems, setSelectedItems] = useState([]);
   const [search, setSearch] = useState("");
-
+  console.log(data?.map((item) => (item?.analytics?.[0]?.cameraname)))
+  const options = data?.map((item) => (item?.analytics?.[0]?.cameraname))
   const toggleItem = (item) => {
     setSelectedItems((prev) =>
       prev.includes(item)
@@ -76,13 +76,13 @@ export default function MultiSelectAlwaysOpen() {
       <VStack align="start" maxH="200px" overflowY="auto" spacing={2}>
         {filteredOptions.length > 0 ? (
           filteredOptions.map((item) => (
-            <Stack _hover={{bgColor:'gray.50'}} w={'100%'} borderRadius={'6px'} padding={'9px'}>
+            <Stack _hover={{ bgColor: 'gray.50' }} bg={selectedItems.includes(item) ?'gray.100' :'none'} w={'100%'} borderRadius={'6px'} padding={'9px'}>
               <Radio
                 size={'lg'}
                 key={item}
                 isChecked={selectedItems.includes(item)}
                 onChange={() => toggleItem(item)}
-             
+
               >
                 <Text fontSize={'12px'} color={'#000000'} >{item}</Text>
               </Radio>

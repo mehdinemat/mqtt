@@ -1,8 +1,12 @@
 import { Badge, Button, Checkbox, FormControl, FormLabel, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Switch, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import MultiSelectComboBox from '../common/MultiSelectCombobox'
+import useSWR from 'swr'
 
 const WallModal = ({ onOpen, onClose, isOpen }) => {
+
+  const { data: dataDevice, isLoading: isLsoadingDevice } = useSWR(`devices`)
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} size={'4xl'}>
       <ModalOverlay />
@@ -24,22 +28,22 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                     <VStack w={'100%'} alignItems={'start'} fontSize={'16px'} color={'gray.900'}>
                       <Text>اطلاعات دیوار ویدیویی</Text>
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام</Text>
                         <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
                         />
                       </VStack>
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>توضیحات</Text>
                         <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                       </VStack>
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                        <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>کد عبور</Text>
                         <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                       </VStack>
-                      <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
+                      {/* <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
                         <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
                         <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
-                      </VStack>
+                      </VStack> */}
                       <VStack w={'100%'} alignItems={'start'} mt={'32px'}>
                         <HStack dir='ltr'>
                           <FormControl display='flex' alignItems='center'>
@@ -56,11 +60,11 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                           <FormControl display='flex' alignItems='center'>
                             <Switch />
                             <FormLabel htmlFor='email-alerts' mb='0' mr={0}>
-                              دیوار ویدیویی (فعال/غیرفعال)
+                              نمایش فیلتر
                             </FormLabel>
                           </FormControl>
                         </HStack>
-                        <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>می توانید به طور موقت یک دیوار ویدیویی را بدون حذف آن غیرفعال کنید</Text>
+                        <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>نمایش یا پنهان کردن فیلتر در بالای ویدئووال</Text>
                       </VStack>
                     </VStack>
                   </GridItem>
@@ -107,15 +111,15 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'32px'}>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی گروه</Text>
-                    <MultiSelectComboBox />
+                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
                   </GridItem>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی به منطقه (۱)</Text>
-                    <MultiSelectComboBox />
+                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
                   </GridItem>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>دسترسی به دوربین (۵)</Text>
-                    <MultiSelectComboBox />
+                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
                   </GridItem>
                 </Grid>
               </TabPanel>
@@ -123,18 +127,18 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                 <Grid templateColumns='repeat(2, 1fr)' gap={6} mt={'32px'}>
                   <GridItem>
                     <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نمای زنده</Text>
                       <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                     </VStack>
                     <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>Pan/Tilt - Zoom</Text>
                       <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                     </VStack>
                     <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
+                      <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>ورودی/خروجی</Text>
                       <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                     </VStack>
-                    <MultiSelectComboBox />
+                    <MultiSelectComboBox data={dataDevice} />
 
                   </GridItem>
                   <GridItem>
