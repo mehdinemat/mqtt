@@ -30,7 +30,14 @@ import PristList from "../../components/common/pritsList";
 import PristListCamera from "../../components/common/pristListCamera";
 import OnvifDetails from "../../components/common/onvifDetails";
 import CameraSpecific from "../../components/common/cameraSpecific";
+import { useParams } from "react-router-dom";
+import useSWR from "swr";
 const Index = () => {
+
+  const { id } = useParams()
+
+  const { data, isLoading } = useSWR(`devices/${id}`)
+
   return (
     <div>
       <Tabs variant="soft-rounded" colorScheme="green">
@@ -85,14 +92,14 @@ const Index = () => {
         <TabPanels>
           <TabPanel>
             <Grid templateColumns="repeat(2, 1fr)" gap={6}>
-              <GridItem>
-                <VideoCard />
-                <NoStream />
+              <GridItem as={VStack}>
+                <VideoCard height="300px" />
+                <NoStream height="200px" mt="220px" />
                 <OnvifDetails />
-                <CameraSpecific />
+                <CameraSpecific data={data} />
               </GridItem>
               <GridItem>
-                <CamerasDetailsCards />
+                <CamerasDetailsCards data={data} />
               </GridItem>
             </Grid>
           </TabPanel>
@@ -104,7 +111,7 @@ const Index = () => {
           </TabPanel>
           <TabPanel>
             <Grid templateColumns="repeat(2, 1fr)" gap={6}>
-              <ManageCard />
+              <ManageCard data={data} />
               <SettingsCamera />
               <DefineRegion />
               <SettingsOnvif />

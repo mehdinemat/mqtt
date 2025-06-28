@@ -18,7 +18,7 @@ import CamerasDeatils from './pages/cameras_details'
 const fetcher = (url) =>
   fetch(baseUrl + url, {
     headers: {
-      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTA4MzA0NzcsIm9yaWdfaWF0IjoxNzUwNzQ0MDc3LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.ZsOEYYJU9pc19uOTsIQMqBfBCapmpjZaMz_HO3rTljU`,
+      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTExNzY2NDcsIm9yaWdfaWF0IjoxNzUxMDkwMjQ3LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.IJD69aCOvHVphbVyfukPOW_tYnM3Ez7gSTz0BrDSggo`,
       'Content-Type': 'application/json',
     },
   }).then((res) => {
@@ -28,10 +28,10 @@ const fetcher = (url) =>
 
 const App = () => {
 
-    const { isOpen:isOpenEditCamera, onOpen:onOpenEditCamera, onClose:onCloseEditCamera } = useDisclosure()
+  const { isOpen: isOpenEditCamera, onOpen: onOpenEditCamera, onClose: onCloseEditCamera } = useDisclosure()
 
 
- return <SWRConfig value={{ fetcher }}>
+  return <SWRConfig value={{ fetcher }}>
     <Router>
       <QueryParamProvider adapter={ReactRouter6Adapter}>
 
@@ -64,9 +64,10 @@ const App = () => {
           <Route
             path="/wall"
             element={
-              <MainLayout title={'Home'} header={<HStack>
-                  <Input />
-                  <Button>اضافه کردن دیوار</Button>
+              <MainLayout title={'Home'} header={
+                <HStack>
+                  {/* <Input />
+                  <Button>اضافه کردن دیوار</Button> */}
                 </HStack>
               }>
                 <Wall />
@@ -77,21 +78,21 @@ const App = () => {
             path="/cameras"
             element={
               <MainLayout title={'Home'} header={<HStack>
-                  <Input />
-                  <Button>اضافه کردن دیوار</Button>
-                </HStack>
+                <Input />
+                <Button>اضافه کردن دیوار</Button>
+              </HStack>
               }>
                 <Cameras />
               </MainLayout>
             }
           />
           <Route
-            path="/cameras_details"
+            path="/cameras_details/:id"
             element={
-              <MainLayout title={'Home'} header={<HStack w={'100%'}  justifyContent={'end'}>
-                  <Button colorScheme='blue' onClick={onOpenEditCamera}>ادیت کردن دوربین</Button>
-                  <Button variant={'outline'}>دوربین بی صدا</Button>
-                </HStack>
+              <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'end'}>
+                <Button colorScheme='blue' onClick={onOpenEditCamera}>ادیت کردن دوربین</Button>
+                <Button variant={'outline'}>دوربین بی صدا</Button>
+              </HStack>
               } isOpenEditCamera={isOpenEditCamera} onCloseEditCamera={onCloseEditCamera}>
                 <CamerasDeatils />
               </MainLayout>

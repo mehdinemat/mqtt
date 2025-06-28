@@ -1,10 +1,10 @@
 import { Box, Button, Center, HStack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 
-const NoStream = () => {
+const NoStream = ({height='100%' , mt='0px'}) => {
   return (
-    <Box as={Center} padding={'10px'} py={'30px'} height={'100%'} bgColor={'gray.50'} borderBottomLeftRadius={'15px'}
-      borderBottomRightRadius={'15px'}>
+    <Box as={Center} padding={'10px'} py={'30px'} height={height} bgColor={'gray.50'} borderBottomLeftRadius={'15px'}
+      borderBottomRightRadius={'15px'} mt={mt} w={'100%'}>
       <VStack justifyContent={'space-between'} height={'100%'}>
         <VStack>
           <Text fontSize={'15px'} color={'gray.900'} fontWeight={'700'}>تصویری موجود نیست</Text>

@@ -1,18 +1,53 @@
-import { Badge, Button, Checkbox, FormControl, FormLabel, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Switch, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
+import { Badge, Button, Checkbox, FormControl, FormLabel, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Switch, Tab, TabList, TabPanel, TabPanels, Tabs, Text, useToast, VStack } from '@chakra-ui/react'
 import React from 'react'
 import MultiSelectComboBox from '../common/MultiSelectCombobox'
 import useSWR from 'swr'
+import { Controller, useForm } from 'react-hook-form'
+import useSWRMutation from 'swr/mutation'
+import axios from 'axios'
+import { baseUrl } from '../../lib/api'
+const postRequest = (url, { arg }) => {
+  return axios.post(baseUrl + url, arg, {
+    headers: { Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTA5MTcwOTgsIm9yaWdfaWF0IjoxNzUwODMwNjk4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.IWSMjiC07QObw0-0fuL6iqXt5zIiiNuSTnGd79GSYsU` }
+  })
+}
 
-const WallModal = ({ onOpen, onClose, isOpen }) => {
+const WallModal = ({ onOpen, onClose, isOpen, handleSubmit, control, registerWall }) => {
+
+  const toast = useToast()
+
 
   const { data: dataDevice, isLoading: isLsoadingDevice } = useSWR(`devices`)
+  const { trigger: triggerDevice, isMutating: isMutatingDevice } = useSWRMutation(`videowalls`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفقیت.',
+        description: "درایو با موفقیت اضافه شد.",
+        status: 'success',
+        duration: 6000,
+        isClosable: true,
+      })
+      onClose()
+    }
+  })
+
+  const onSubmitWall = (e) => {
+    console.log('test')
+    triggerDevice(e)
+  }
+
+  const options = [
+    { label: 'منطقه ونک', value: 22 },
+    { label: 'منطقه تهرانپارس', value: 33 },
+    { label: 'منطقه آزادی', value: 44 },
+  ];
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size={'4xl'}>
       <ModalOverlay />
-      <ModalContent>
+      <ModalContent as={'form'} onSubmit={handleSubmit(onSubmitWall)}>
         <ModalHeader>ویرایش دیوار ویدئویی</ModalHeader>
-        <ModalBody>
+        <ModalBody >
 
           <Tabs>
             <TabList>
@@ -30,15 +65,17 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
                         <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام</Text>
                         <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
+                          {...registerWall('name', { required: true })}
                         />
                       </VStack>
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
                         <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>توضیحات</Text>
-                        <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
+                        <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
+                          {...registerWall('description')} />
                       </VStack>
                       <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
                         <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>کد عبور</Text>
-                        <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
+                        <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} {...registerWall('pass_code')} />
                       </VStack>
                       {/* <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
                         <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آیدی دیوار</Text>
@@ -47,7 +84,18 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                       <VStack w={'100%'} alignItems={'start'} mt={'32px'}>
                         <HStack dir='ltr'>
                           <FormControl display='flex' alignItems='center'>
-                            <Switch />
+                            <Controller
+                              name="isActive"
+                              control={control}
+                              render={({ field: { onChange, value, ref } }) => (
+                                <Switch
+                                  id="isActive"
+                                  isChecked={value}
+                                  onChange={(e) => onChange(e.target.checked)}
+                                  ref={ref}
+                                />
+                              )}
+                            />
                             <FormLabel htmlFor='email-alerts' mb='0' mr={0}>
                               دیوار ویدیویی (فعال/غیرفعال)
                             </FormLabel>
@@ -58,7 +106,18 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                       <VStack w={'100%'} alignItems={'start'} mt={'32px'}>
                         <HStack dir='ltr'>
                           <FormControl display='flex' alignItems='center'>
-                            <Switch />
+                            <Controller
+                              name="header"
+                              control={control}
+                              render={({ field: { onChange, value, ref } }) => (
+                                <Switch
+                                  id="header"
+                                  isChecked={value}
+                                  onChange={(e) => onChange(e.target.checked)}
+                                  ref={ref}
+                                />
+                              )}
+                            />
                             <FormLabel htmlFor='email-alerts' mb='0' mr={0}>
                               نمایش فیلتر
                             </FormLabel>
@@ -111,15 +170,48 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'32px'}>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی گروه</Text>
-                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
+                    <Controller
+                      name="cameras"
+                      control={control}
+                      render={({ field }) => (
+                        <MultiSelectComboBox
+                          data={dataDevice}
+                          options={options}
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
                   </GridItem>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی به منطقه (۱)</Text>
-                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
+                    <Controller
+                      name="cameras"
+                      control={control}
+                      render={({ field }) => (
+                        <MultiSelectComboBox
+                          data={dataDevice}
+                          options={options}
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
                   </GridItem>
                   <GridItem>
                     <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>دسترسی به دوربین (۵)</Text>
-                    {dataDevice && <MultiSelectComboBox data={dataDevice} />}
+                    <Controller
+                      name="cameras"
+                      control={control}
+                      render={({ field }) => (
+                        <MultiSelectComboBox
+                          data={dataDevice}
+                          options={options}
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
                   </GridItem>
                 </Grid>
               </TabPanel>
@@ -138,7 +230,18 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
                       <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>ورودی/خروجی</Text>
                       <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                     </VStack>
-                    <MultiSelectComboBox data={dataDevice} />
+                    <Controller
+                      name="cameras"
+                      control={control}
+                      render={({ field }) => (
+                        <MultiSelectComboBox
+                          data={dataDevice}
+                          options={options}
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
 
                   </GridItem>
                   <GridItem>
@@ -157,8 +260,8 @@ const WallModal = ({ onOpen, onClose, isOpen }) => {
         </ModalBody>
 
         <ModalFooter>
-          <Button variant='outline' colorScheme='gray'>لغو تغییرات</Button>
-          <Button bgColor='#335CFF' mr={3} onClick={onClose}>
+          <Button variant='outline' colorScheme='gray' onClick={onClose}>لغو تغییرات</Button>
+          <Button bgColor='#335CFF' mr={3} type='submit' isLoading={isMutatingDevice}>
             اعمال تغییرات
           </Button>
         </ModalFooter>

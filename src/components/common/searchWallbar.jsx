@@ -4,9 +4,8 @@ import { BsApp } from 'react-icons/bs'
 import { IoAdd, IoAppsOutline, IoGridOutline, IoKeypadOutline, IoSearch } from 'react-icons/io5'
 import WallModal from '../ui/wallModal'
 
-const SearchWallBar = () => {
+const SearchWallBar = ({ registerWall, control, handleSubmit, onOpen, onClose, isOpen }) => {
 
-  const { isOpen, onOpen, onClose } = useDisclosure()
 
   return (
     <HStack w={'100%'} justifyContent={'space-between'}>
@@ -29,7 +28,7 @@ const SearchWallBar = () => {
         <Button bgColor='blue.500' rightIcon={<IoAdd />} onClick={onOpen}>اضافه کردن دیوار</Button>
       </HStack>
 
-      <WallModal isOpen={isOpen} onOpen={onOpen} onClose={onClose} />
+      <WallModal isOpen={isOpen} onOpen={onOpen} onClose={onClose} registerWall={registerWall} control={control} handleSubmit={handleSubmit} />
 
     </HStack >
   )

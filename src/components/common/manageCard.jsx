@@ -15,7 +15,7 @@ import {
 import React from "react";
 import { IoSettingsOutline } from "react-icons/io5";
 
-const ManageCard = () => {
+const ManageCard = ({ data }) => {
   return (
     <Box
       as={Card}
@@ -39,13 +39,13 @@ const ManageCard = () => {
             <Text fontWeight={"400"} fontSize={"12px"} color={"gray.600"}>
               آیدی دیوار
             </Text>
-            <Input />
+            <Input value={data?.key} disabled={true} />
           </VStack>
           <VStack w={"100%"} alignItems={"start"} mb={"13px"}>
             <Text fontWeight={"400"} fontSize={"12px"} color={"gray.600"}>
               نام دوربین
             </Text>
-            <Input />
+            <Input value={data?.analytics?.[0]?.cameraname} disabled={true}/>
           </VStack>
         </Grid>
       </CardBody>

@@ -13,8 +13,10 @@ import { useNavigate } from 'react-router-dom'
 const Index = () => {
   const navigate = useNavigate()
   const { data: dataDevice, isLoading: isLoadingDevice } = useSWR(`devices`)
+
+
   const handleCameraDetails = (item) => {
-    navigate('/cameras_details')
+    navigate(`/cameras_details/${item?.key}`)
   }
 
   return (

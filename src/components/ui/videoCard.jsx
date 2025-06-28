@@ -7,12 +7,12 @@ import HLSPlayer from '../HLSPlayer';
 import NoStream from '../common/noStream'
 import VideoLiveLeftSidebar from '../common/videoLiveLeftSidebar'
 
-const VideoCard = ({ stream = true, hasFooter = false }) => {
+const VideoCard = ({ stream = true, hasFooter = false , height='100%' , mt='32px' }) => {
 
   const { onClose, onOpen, isOpen } = useDisclosure()
 
   return (
-    <Card variant={'outline'} w={'100%'} border={'1px'} borderColor={'gray.200'} height={'100%'} borderRadius={'15px'} mt={'32px'} >
+    <Card variant={'outline'} w={'100%'} border={'1px'} borderColor={'gray.200'} height={height} borderRadius={'15px'} mt={mt} >
       <CardHeader as={HStack} justifyContent={'space-between'}>
         <HStack>
           <HiOutlineVideoCamera fontSize={'20px'} />

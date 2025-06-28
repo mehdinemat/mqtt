@@ -43,11 +43,11 @@ const tableList = [
 ]
 const Index = () => {
 
-  const { data: dataWall, isLoading: isLoadingWall } = useSWR(`videowalls`)
+  const { data: dataWall, isLoading: isLoadingWall, mutate: mutateWall } = useSWR(`videowalls`)
 
   return (
     <div>
-      <SimpleTable header={header} tableList={tableList} data={dataWall?.data} />
+      <SimpleTable header={header} tableList={tableList} data={dataWall?.data} mutate={mutateWall} />
     </div>
   )
 }

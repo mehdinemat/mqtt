@@ -10,7 +10,7 @@ import {
 } from "@chakra-ui/react";
 import React from "react";
 
-const CameraSpecific = () => {
+const CameraSpecific = ({ data }) => {
   return (
     <Box
       as={Card}
@@ -32,7 +32,7 @@ const CameraSpecific = () => {
           </Text>
           <HStack>
             <Text fontWeight={"400"} fontSize={"14px"}>
-              دوربین IP
+              {data?.analytics?.[0]?.cameratype}
             </Text>
           </HStack>
         </VStack>
@@ -43,7 +43,7 @@ const CameraSpecific = () => {
           </Text>
           <HStack>
             <Text fontWeight={"400"} fontSize={"14px"}>
-              ۸ فروردین ۱۴۰۴
+              {data?.installationDate}
             </Text>
           </HStack>
         </VStack>
@@ -54,7 +54,7 @@ const CameraSpecific = () => {
           </Text>
           <HStack>
             <Text fontWeight={"400"} fontSize={"14px"}>
-              ۸ اسفند ۱۴۰۳
+              {data?.lastMaintenance}
             </Text>
           </HStack>
         </VStack>
@@ -65,7 +65,7 @@ const CameraSpecific = () => {
           </Text>
           <HStack>
             <Text fontWeight={"400"} fontSize={"14px"}>
-              امین
+              {data?.brand}
             </Text>
           </HStack>
         </VStack>
@@ -76,7 +76,7 @@ const CameraSpecific = () => {
           </Text>
           <HStack>
             <Text fontWeight={"400"} fontSize={"14px"}>
-              ۱.۲.۳
+              {data?.model}
             </Text>
           </HStack>
         </VStack>
