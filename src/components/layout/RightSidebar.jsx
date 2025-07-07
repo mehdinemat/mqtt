@@ -19,13 +19,11 @@ const list = [
   {
     title: 'نظارت',
     list: [
-      { icon: RxDashboard, label: 'داشبورد'  , link:'/'},
-      { icon: IoPlayOutline, label: 'پخش زنده'  , link:'/live'},
-      { icon: PiWallThin, label: 'دیوار ویدیویی' , link:'/wall' },
-      { icon: BsRecord2, label: 'ضبط ها' , link:'/records' },
-      { icon: CiCalendarDate, label: 'نمای کلی روز' },
-      { icon: GrStorage, label: 'ذخیره سازی' },
-      { icon: IoEyeOutline, label: 'گزارش گیری' }
+      { icon: RxDashboard, label: 'داشبورد', link: '/' },
+      { icon: IoPlayOutline, label: 'پخش زنده', link: '/live' },
+      { icon: PiWallThin, label: 'دیوار ویدیویی', link: '/wall' },
+      { icon: BsRecord2, label: 'ضبط ها', link: '/records' },
+      { icon: CiCalendarDate, label: 'آخرین رویداد ها', link: '/events' },
     ]
   },
   {
@@ -33,7 +31,8 @@ const list = [
     list: [
       { icon: BsCameraVideo, label: 'دوربین ها' },
       { icon: CiLocationOn, label: 'منطقه ها' },
-      { icon: BsPin, label: 'نقشه' },
+      { icon: BsPin, label: 'گروه ها' },
+      { icon: BsPin, label: 'حساب ها' },
       { icon: CiSettings, label: 'تنظیمات' }
     ]
   },
@@ -57,7 +56,7 @@ const RightSidebar = () => {
 
       <Prof />
 
-      <Divider my={2}/>
+      <Divider my={2} />
       {
         list.map((item) => (
           <MenuList item={item} />

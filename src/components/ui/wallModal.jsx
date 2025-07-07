@@ -8,7 +8,7 @@ import axios from 'axios'
 import { baseUrl } from '../../lib/api'
 const postRequest = (url, { arg }) => {
   return axios.post(baseUrl + url, arg, {
-    headers: { Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTA5MTcwOTgsIm9yaWdfaWF0IjoxNzUwODMwNjk4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.IWSMjiC07QObw0-0fuL6iqXt5zIiiNuSTnGd79GSYsU` }
+    headers: { Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTE5NzIzNjgsIm9yaWdfaWF0IjoxNzUxODg1OTY4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.3aJou2rWyMI6X9xmY0S6KhDtBoEVMpoHfwQ2BRj1GX4` }
   })
 }
 
@@ -49,7 +49,7 @@ const WallModal = ({ onOpen, onClose, isOpen, handleSubmit, control, registerWal
         <ModalHeader>ویرایش دیوار ویدئویی</ModalHeader>
         <ModalBody >
 
-          <Tabs>
+          <Tabs >
             <TabList>
               <Tab>اطلاعات</Tab>
               <Tab>دوربین ها</Tab>
@@ -190,7 +190,7 @@ const WallModal = ({ onOpen, onClose, isOpen, handleSubmit, control, registerWal
                       control={control}
                       render={({ field }) => (
                         <MultiSelectComboBox
-                          data={dataDevice}
+                          data={[]}
                           options={options}
                           value={field.value}
                           onChange={field.onChange}
@@ -205,7 +205,7 @@ const WallModal = ({ onOpen, onClose, isOpen, handleSubmit, control, registerWal
                       control={control}
                       render={({ field }) => (
                         <MultiSelectComboBox
-                          data={dataDevice}
+                          data={[]}
                           options={options}
                           value={field.value}
                           onChange={field.onChange}

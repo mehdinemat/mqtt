@@ -23,6 +23,7 @@ const MenuList = ({ item }) => {
         {item?.list.map(({ label, icon, link }) => (
           <HStack
             onClick={e => handleClickLink(link)}
+            bgColor={location.pathname == link ? 'gray.100':'white'}
             as="button"
             border={'none'}
             px={3}
@@ -36,7 +37,7 @@ const MenuList = ({ item }) => {
             height={'36px'}
             width={'232px'}
           >
-            {location.pathname == link && <Box w={'4px'} height={'20px'} bgColor={'blue.500'} position={'absolute'} right={0} borderTopLeftRadius={'4px'} borderBottomLeftRadius={'4px'} />}
+            {location.pathname == link && <Box w={'4px'} height={'20px'} bgColor={'blue.500'} position={'absolute'} right={'-14px'} borderTopLeftRadius={'4px'} borderBottomLeftRadius={'4px'} />}
             <Icon as={icon} color="gray.600" boxSize={5} />
             <Text fontSize="sm" color="gray.800">{label}</Text>
           </HStack>

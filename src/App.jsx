@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import MainLayout from './layouts/MainLayout'
 import Live from './pages/live'
 import Records from './pages/records'
+import Events from './pages/events'
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
 import { QueryParamProvider } from 'use-query-params';
 import Wall from './pages/wall'
@@ -18,7 +19,7 @@ import CamerasDeatils from './pages/cameras_details'
 const fetcher = (url) =>
   fetch(baseUrl + url, {
     headers: {
-      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTExNzY2NDcsIm9yaWdfaWF0IjoxNzUxMDkwMjQ3LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.IJD69aCOvHVphbVyfukPOW_tYnM3Ez7gSTz0BrDSggo`,
+      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTE5NzIzNjgsIm9yaWdfaWF0IjoxNzUxODg1OTY4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.3aJou2rWyMI6X9xmY0S6KhDtBoEVMpoHfwQ2BRj1GX4`,
       'Content-Type': 'application/json',
     },
   }).then((res) => {
@@ -62,6 +63,14 @@ const App = () => {
             }
           />
           <Route
+            path="/events"
+            element={
+              <MainLayout title={'Home'}>
+                <Events />
+              </MainLayout>
+            }
+          />
+          <Route
             path="/wall"
             element={
               <MainLayout title={'Home'} header={
@@ -77,8 +86,8 @@ const App = () => {
           <Route
             path="/cameras"
             element={
-              <MainLayout title={'Home'} header={<HStack>
-                <Input />
+              <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'space-between'}>
+                <Input w={'200px'} placeholder='جست و جو...' />
                 <Button>اضافه کردن دیوار</Button>
               </HStack>
               }>
