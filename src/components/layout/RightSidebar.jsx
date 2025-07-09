@@ -29,11 +29,11 @@ const list = [
   {
     title: 'مدیریت',
     list: [
-      { icon: BsCameraVideo, label: 'دوربین ها' },
-      { icon: CiLocationOn, label: 'منطقه ها' },
-      { icon: BsPin, label: 'گروه ها' },
-      { icon: BsPin, label: 'حساب ها' },
-      { icon: CiSettings, label: 'تنظیمات' }
+      { icon: BsCameraVideo, label: 'دوربین ها' , link:'/cameras' },
+      { icon: CiLocationOn, label: 'منطقه ها', link: '/area' },
+      { icon: BsPin, label: 'گروه ها', link: '/groups' },
+      { icon: BsPin, label: 'حساب ها', link: '/accounts' },
+      { icon: CiSettings, label: 'تنظیمات', link: '/settings?type=1' }
     ]
   },
 ]

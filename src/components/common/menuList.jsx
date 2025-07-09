@@ -1,15 +1,18 @@
 import { Box, Text, VStack, HStack, Icon } from '@chakra-ui/react'
 import React from 'react'
 import { MdHome, MdInfo, MdSettings } from 'react-icons/md'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 const MenuList = ({ item }) => {
+
+    const [searchParams] = useSearchParams();
+  const type = searchParams.get('type');
+
 
   const navigate = useNavigate()
   const location = useLocation()
 
   const handleClickLink = (link) => {
-    console.log(location.pathname)
     navigate(link)
   }
 
@@ -20,10 +23,10 @@ const MenuList = ({ item }) => {
       </Text>
 
       <VStack spacing={'4px'} align="stretch" position={'relative'}>
-        {item?.list.map(({ label, icon, link }) => (
+        {item?.list.map(({ label, icon, link , query }) => (
           <HStack
             onClick={e => handleClickLink(link)}
-            bgColor={location.pathname == link ? 'gray.100':'white'}
+            bgColor={(location.pathname == link || (query && type == query)) ? 'gray.100':'white'}
             as="button"
             border={'none'}
             px={3}

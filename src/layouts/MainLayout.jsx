@@ -28,7 +28,7 @@ const MainLayout = ({
   return (
     <Box p={"32px"} w={"100%"}>
       <Box w={"100%"} pr="272px">
-        <PageHeader title={"داشبورد"} date={"۸ فروردین ۱۴۰۴، چهارشنبه_۱۲:۲۴"} />
+        <PageHeader title={title || "داشبورد"} date={"۸ فروردین ۱۴۰۴، چهارشنبه_۱۲:۲۴"} />
         {header && header}
         {children}
       </Box>

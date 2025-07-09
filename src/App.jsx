@@ -15,11 +15,16 @@ import { SWRConfig } from 'swr'
 import { baseUrl } from './lib/api'
 import Cameras from './pages/cameras'
 import CamerasDeatils from './pages/cameras_details'
+import Accounts from './pages/accounts/index'
+import Settings from './pages/settings/index'
+import Groups from './pages/groups/index'
+import GroupDetails from './pages/groups/groupDetails'
+import Area from './pages/area/index'
 
 const fetcher = (url) =>
   fetch(baseUrl + url, {
     headers: {
-      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTE5NzIzNjgsIm9yaWdfaWF0IjoxNzUxODg1OTY4LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.3aJou2rWyMI6X9xmY0S6KhDtBoEVMpoHfwQ2BRj1GX4`,
+      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTIxNDcyNjQsIm9yaWdfaWF0IjoxNzUyMDYwODY0LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.bBvm-m4EzmeVRuuKcaAj__CQFNXOww5ivWEDbtR2M34`,
       'Content-Type': 'application/json',
     },
   }).then((res) => {
@@ -41,7 +46,7 @@ const App = () => {
           <Route
             path="/"
             element={
-              <MainLayout title={'Home'}>
+              <MainLayout title={'داشبورد'}>
                 <Home />
               </MainLayout>
             }
@@ -49,7 +54,7 @@ const App = () => {
           <Route
             path="/live"
             element={
-              <MainLayout title={'Home'}>
+              <MainLayout title={'پخش زنده'}>
                 <Live />
               </MainLayout>
             }
@@ -57,7 +62,7 @@ const App = () => {
           <Route
             path="/records"
             element={
-              <MainLayout title={'Home'}>
+              <MainLayout title={'ضبط ها'}>
                 <Records />
               </MainLayout>
             }
@@ -65,7 +70,7 @@ const App = () => {
           <Route
             path="/events"
             element={
-              <MainLayout title={'Home'}>
+              <MainLayout title={'آخرین رویداد ها'}>
                 <Events />
               </MainLayout>
             }
@@ -73,7 +78,7 @@ const App = () => {
           <Route
             path="/wall"
             element={
-              <MainLayout title={'Home'} header={
+              <MainLayout title={'دیوار ویدئویی'} header={
                 <HStack>
                   {/* <Input />
                   <Button>اضافه کردن دیوار</Button> */}
@@ -84,14 +89,79 @@ const App = () => {
             }
           />
           <Route
+            path="/accounts"
+            element={
+              <MainLayout title={'حساب ها'} header={
+                <HStack>
+                  {/* <Input />
+                  <Button>اضافه کردن دیوار</Button> */}
+                </HStack>
+              }>
+                <Accounts />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <MainLayout title={'تنظیمات'} header={
+                <HStack>
+                  {/* <Input />
+                  <Button>اضافه کردن دیوار</Button> */}
+                </HStack>
+              }>
+                <Settings />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <Login />
+            }
+          />
+          <Route
             path="/cameras"
             element={
-              <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'space-between'}>
+              <MainLayout title={'دوربین ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
                 <Input w={'200px'} placeholder='جست و جو...' />
                 <Button>اضافه کردن دیوار</Button>
               </HStack>
               }>
                 <Cameras />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/groups"
+            element={
+              <MainLayout title={'گروه ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
+
+              </HStack>
+              }>
+                <Groups />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/groups/:id"
+            element={
+              <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'space-between'}>
+
+              </HStack>
+              }>
+                <GroupDetails />
+              </MainLayout>
+            }
+          />
+          <Route
+            path="/area"
+            element={
+              <MainLayout title={'منطقه ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
+
+              </HStack>
+              }>
+                <Area />
               </MainLayout>
             }
           />
@@ -121,7 +191,7 @@ const App = () => {
         </Routes>
       </QueryParamProvider>
     </Router>
-  </SWRConfig>
+  </SWRConfig >
 
 }
 
