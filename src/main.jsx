@@ -1,26 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { ChakraProvider } from '@chakra-ui/react'
-import { MqttProvider } from './contexts/mqtt.jsx'
-import App from './App.jsx'
-import theme from './theme'
+import { ChakraProvider } from "@chakra-ui/react";
+import { createRoot } from "react-dom/client";
+import App from "./App2.jsx";
+import { MqttProvider } from "./contexts/mqtt.jsx";
+import theme from "./theme";
 
-import './index.css'
+import "./index.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <MqttProvider config={{
-      protocol: 'wss',
-      hostname: "mqtt.k.ibagher.ir",
-      // port: "443",
-      // username: ,
-      // password: kerberosConfig.mqttPassword,
-      clientId: "AKIAxxxxxxG5Q" + "asdfasdf",
-      path: '/mqtt'
-    }}>
-      <ChakraProvider theme={theme}>
-        <App />
-      </ChakraProvider>
-    </MqttProvider>
-  </StrictMode>,
-)
+createRoot(document.getElementById("root")).render(
+  <MqttProvider
+    cloudKey="AKIAxxxxxxG5Q"
+    brokerUrl="wss://mqtt.k.ibagher.ir/mqtt"
+    config={{
+      username: "",
+      password: "",
+      clean: true,
+      clientId: "AKIAxxxxxxG5Q" + "AHBDE",
+    }}
+  >
+    <ChakraProvider theme={theme}>
+      <App />
+    </ChakraProvider>
+  </MqttProvider>
+);

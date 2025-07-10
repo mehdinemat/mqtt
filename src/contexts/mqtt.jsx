@@ -1,34 +1,42 @@
-import mqtt from 'mqtt-browser';
-import { useEffect, useRef, useState, useContext, createContext } from 'react';
-import CryptoJS from 'crypto-js';
-import { v4 as uuidv4 } from 'uuid';
-
+import CryptoJS from "crypto-js";
+import mqtt from "mqtt";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { v4 as uuidv4 } from "uuid";
 
 export const MqttContext = createContext(null);
 
 export const useMqtt = () => useContext(MqttContext);
 
-export const MqttProvider = ({ config, children }) => {
+export const MqttProvider = ({ cloudKey, brokerUrl, config, children }) => {
   const clientRef = useRef(null);
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const client = mqtt.connect(config);
+    const client = mqtt.connect(brokerUrl, {
+      ...config,
+      protocolId: "MQTT",
+      protocolVersion: 4,
+    });
     clientRef.current = client;
 
-    client.on('connect', () => {
-      console.log('[MQTT] Connected');
+    client.on("connect", () => {
+      console.log("[MQTT] Connected");
       setConnected(true);
     });
 
-    client.
-
-    client.on('error', (err) => {
-      console.error('[MQTT] Error:', err);
+    client.on("error", (err) => {
+      console.error("[MQTT] Error:", err);
     });
 
-    client.on('close', () => {
-      console.warn('[MQTT] Disconnected');
+    client.on("close", () => {
+      console.warn("[MQTT] Disconnected");
       setConnected(false);
     });
 
@@ -36,23 +44,24 @@ export const MqttProvider = ({ config, children }) => {
   }, [config]);
 
   /**
- * Updated publish function that mirrors the Angular service encryption flow.
- *
- * @param {string} topic - The MQTT topic
- * @param {Object} payload - The payload object to be sent
- * @param {boolean} hidden - Whether to apply the hidden encryption branch
- * @param {Object|null} p - An optional profile object (if provided, updates our profile reference)
- */
-  const publish = (topic, payload, hidden = false) => {
-    // If a profile is provided, update our reference.
-
+   * Updated publish function that mirrors the Angular service encryption flow.
+   *
+   * @param {string} topic - The MQTT topic
+   * @param {Object} payload - The payload object to be sent
+   * @param {boolean} hidden - Whether to apply the hidden encryption branch
+   * @param {Object|null} p - An optional profile object (if provided, updates our profile reference)
+   */
+  const publish = useCallback((topic, payload, hidden = false) => {
+    // If a profile is pr ovided, update our reference.
 
     // Encryption setup
     let public_key = "";
     let fingerprint = "";
 
     // Generate hash of payload (used as a fingerprint)
-    const payload_hash = CryptoJS.SHA256(JSON.stringify(payload)).toString(CryptoJS.enc.Hex);
+    const payload_hash = CryptoJS.SHA256(JSON.stringify(payload)).toString(
+      CryptoJS.enc.Hex
+    );
 
     // Create the message with metadata
     const message = {
@@ -67,15 +76,27 @@ export const MqttProvider = ({ config, children }) => {
     };
 
     // Only attempt to publish if the client is available and connected.
-    if (clientRef.current && connected) {
+    if (clientRef.current) {
       // Publishing with QoS 2 and without retaining the message.
-      clientRef.current.publish(topic, JSON.stringify(message), { qos: 2, retain: false }, console.log);
+      clientRef.current.publish(
+        topic,
+        JSON.stringify(message),
+        { qos: 0, retain: false },
+        console.log
+      );
     } else {
-      console.warn('[MQTT] Client not connected; publish aborted.');
+      console.warn("[MQTT] Client not connected; publish aborted.");
     }
-  };
+  }, [clientRef.current]);
 
-  if (!clientRef.current) return null
+  const subscribe = useCallback(
+    (topic) => {
+      clientRef.current.subscribe(topic);
+    },
+    [clientRef.current]
+  );
+
+  if (!clientRef.current) return null;
 
   return (
     <MqttContext.Provider
@@ -83,6 +104,7 @@ export const MqttProvider = ({ config, children }) => {
         client: clientRef.current,
         connected,
         publish,
+        subscribe,
       }}
     >
       {children}
