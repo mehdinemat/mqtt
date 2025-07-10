@@ -145,7 +145,7 @@ const useHDStream = ({
       // client.unsubscribe(`kerberos/device/${deviceKey}`);
       changeStatus("disconnected");
     };
-  }, [connected]);
+  }, [client]);
 
   return {
     videoRef,
