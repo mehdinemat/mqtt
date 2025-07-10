@@ -25,7 +25,7 @@ import Wall from "./pages/wall";
 const fetcher = (url) =>
   fetch(baseUrl + url, {
     headers: {
-      Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTIxNDcyNjQsIm9yaWdfaWF0IjoxNzUyMDYwODY0LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.bBvm-m4EzmeVRuuKcaAj__CQFNXOww5ivWEDbtR2M34`,
+      Authorization: 'Bearer ' + localStorage.getItem('token'),
       "Content-Type": "application/json",
     },
   }).then((res) => {

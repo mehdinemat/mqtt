@@ -1,6 +1,8 @@
 import {
   Badge,
   Box,
+  Button,
+  ButtonGroup,
   Card,
   CardBody,
   CardFooter,
@@ -9,6 +11,7 @@ import {
   GridItem,
   HStack,
   IconButton,
+  Image,
   Modal,
   ModalBody,
   ModalContent,
@@ -25,20 +28,21 @@ import { useSDStream } from "../../hooks/useSDStream";
 import VideoLiveLeftSidebar from "../common/videoLiveLeftSidebar";
 
 const VideoCard = ({
+  deviceKey,
   stream = true,
   hasFooter = false,
   height = "100%",
   mt = "32px",
 }) => {
-  const { videoRef, status: statusHD } = useHDStream({
-    deviceKey: "QekKBQUbBIWVagiCElxwpWYMpBGASo",
-    cloudKey: "AKIAxxxxxxG5Q",
-    changeStatus: console.log,
-    encrypted: false,
-    profile: null,
-  });
+  // const { videoRef, status: statusHD } = useHDStream({
+  //   deviceKey: deviceKey,
+  //   cloudKey: "AKIAxxxxxxG5Q",
+  //   changeStatus: console.log,
+  //   encrypted: false,
+  //   profile: null,
+  // });
   const { image, status: statusSD } = useSDStream({
-    deviceKey: "QekKBQUbBIWVagiCElxwpWYMpBGASo",
+    deviceKey: deviceKey,
     cloudKey: "AKIAxxxxxxG5Q",
     changeStatus: console.log,
     encrypted: false,
@@ -76,8 +80,32 @@ const VideoCard = ({
       </CardHeader>
       <CardBody padding={0}>
         {/* <video ref={videoRef} autoPlay playsInline controls muted /> */}
-        {image ? <img src={`data:image/jpeg;base64,${image}`} alt="Live Stream" /> : <p>No image yet</p>}
-
+        {image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="Live Stream" /> : <p>No image yet</p>}
+        {/* <Box position={'relative'}>
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted // optional: helpful for auto-play policies
+            style={{ width: "100%", maxWidth: "640px" }}
+          />
+          <ButtonGroup
+            dir="ltr"
+            size="sm"
+            isAttached
+            position="absolute"
+            top="3"
+            left="3"
+            zIndex="1"
+            variant="outline"
+            borderRadius={'28px'}
+            colorScheme="gray"
+            p="1"
+          >
+            <Button bgColor={'white'} borderRadius={'28px'}>SD</Button>
+            <Button bgColor={'gray'} borderRadius={'28px'}>HD</Button>
+          </ButtonGroup>
+        </Box> */}
         {/* {stream ? <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} /> : <NoStream />} */}
       </CardBody>
       {hasFooter && (

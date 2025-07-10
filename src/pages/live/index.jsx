@@ -15,18 +15,34 @@ const Index = () => {
   const { data, isLoading } = useSWR(`devices`)
 
   const [filters, setFilters] = useQueryParams({
-    group_filter: withDefault(StringParam, 1)
+    group_filter: withDefault(StringParam, 4)
   })
 
   return (
     <div>
-      <SearchLiveBar filters={filters} setFilters={setFilters} />
-      <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
-        <VideoCard />
-        {/* <VideoCard />
-        <VideoCard />
-        <VideoCard stream={false} /> */}
-      </Grid>
+      <MqttProvider
+        cloudKey="AKIAxxxxxxG5Q"
+        brokerUrl="wss://mqtt.k.ibagher.ir/mqtt"
+        config={{
+          username: "",
+          password: "",
+          clean: true,
+          clientId: "AKIAxxxxxxG5Q" + "AHBDE",
+        }}
+      >
+        <SearchLiveBar filters={filters} setFilters={setFilters} />
+        <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
+          {
+            data?.map((item) => (
+              item?.analytics?.map((key) => (
+
+                <VideoCard deviceKey={key?.key} />
+              ))
+            ))
+          }
+        </Grid>
+      </MqttProvider>
+
     </div>
   )
 }

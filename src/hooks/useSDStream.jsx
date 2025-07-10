@@ -13,6 +13,7 @@ export function useSDStream({
   const [status, setStatus] = useState("pending");
 
   const timerRef = useRef(null);
+ 
   const topic = `kerberos/hub/${cloudKey}`;
 
   const updateStatus = (newStatus) => {
@@ -38,7 +39,7 @@ export function useSDStream({
     };
 
     // Start polling every 2 seconds
-    timerRef.current = setInterval(sendRequest, 2000);
+    timerRef.current = setInterval(sendRequest, 1000);
 
     client.subscribe(`kerberos/hub/` + cloudKey);
 

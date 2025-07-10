@@ -12,7 +12,7 @@ import { useForm } from "react-hook-form";
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
   return axios.delete(baseUrl + url + id, {
-    headers: { Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTIxNDcyNjQsIm9yaWdfaWF0IjoxNzUyMDYwODY0LCJzdWIiOiI1N2UxMDExZTMxNzhhYTZjNWNjNzc0ZDEifQ.bBvm-m4EzmeVRuuKcaAj__CQFNXOww5ivWEDbtR2M34` }
+    headers: { Authorization: localStorage.getItem('token') }
   })
 }
 

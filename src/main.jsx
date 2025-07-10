@@ -1,6 +1,6 @@
 import { ChakraProvider } from "@chakra-ui/react";
 import { createRoot } from "react-dom/client";
-import App from "./App2.jsx";
+import App from "./App.jsx";
 import { MqttProvider } from "./contexts/mqtt.jsx";
 import theme from "./theme";
 
