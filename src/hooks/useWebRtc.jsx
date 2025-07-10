@@ -1,34 +1,61 @@
 import { useEffect, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import mqtt from 'mqtt';
+import { useMqtt } from '../contexts/mqtt';
 
 const useWebRTCStream = ({ deviceKey, cloudKey, changeStatus, encrypted = false, profile }) => {
+  const { client, connected, publish } = useMqtt()
   const videoRef = useRef(null);
-  const [status, setStatus] = useState('pending');
   const pcRef = useRef(null);
-  const cuuidRef = useRef(null);
   const candidatesQueueRef = useRef([]);
-  const mqttClientRef = useRef(null);
+  const cuuidRef = useRef(uuidv4());
+  const [status, setStatus] = useState('pending');
 
   useEffect(() => {
-    cuuidRef.current = uuidv4();
+    if (!connected) return
+    changeStatus(deviceKey, 'pending');
 
-    const stunServer = 'stun:stun.l.google.com:19302'; // replace with your TURN
-    const turnServer = {
-      urls: ['turn:your.turn.server:3478'],
-      username: 'yourUsername',
-      credential: 'yourPassword'
-    };
+    const turnServer = 'turn:turn2.ibagher.ir:8443';
+    const stunServer = 'stun:turn2.ibagher.ir:8443';
 
     const config = {
       iceServers: [
-        { urls: stunServer },
-        turnServer
+        { urls: [stunServer] },
+        {
+          urls: [turnServer],
+          username: 'bagher',
+          credential: 'supersecret'
+        }
       ]
     };
 
     const pc = new RTCPeerConnection(config);
     pcRef.current = pc;
+
+    pc.onicecandidateerror = console.log
+
+    pc.oniceconnectionstatechange = () => {
+      console.log('ICE State:', pc.iceConnectionState);
+    };
+
+    pc.onconnectionstatechange = () => {
+      const newState = pc.connectionState;
+      console.log('Connection State:', newState);
+      setStatus(newState);
+      changeStatus(newState);
+
+      if (newState === 'failed') {
+        pc.restartIce();
+      }
+    };
+
+    pc.onsignalingstatechange = () => {
+      if (pc.signalingState === 'stable') {
+        for (const candidate of candidatesQueueRef.current) {
+          pc.addIceCandidate(candidate);
+        }
+        candidatesQueueRef.current = [];
+      }
+    };
 
     pc.onicecandidate = (event) => {
       if (event.candidate) {
@@ -36,48 +63,40 @@ const useWebRTCStream = ({ deviceKey, cloudKey, changeStatus, encrypted = false,
           action: 'receive-hd-candidates',
           device_id: deviceKey,
           value: {
+            timestamp: Math.floor(Date.now() / 1000),
             session_id: cuuidRef.current,
-            candidate: JSON.stringify(event.candidate)
+            candidate: event.candidate.candidate
           }
         };
-        mqttClientRef.current.publish(`kerberos/agent/${cloudKey}`, JSON.stringify(payload));
-      }
-    };
-
-    pc.onconnectionstatechange = () => {
-      setStatus(pc.connectionState);
-      if (pc.connectionState === 'failed') {
-        pc.restartIce();
-      }
-    };
-
-    pc.onsignalingstatechange = () => {
-      if (pc.signalingState === 'stable') {
-        candidatesQueueRef.current.forEach(candidate => pc.addIceCandidate(candidate));
-        candidatesQueueRef.current = [];
+        publish(`kerberos/agent/${cloudKey}`, payload);
       }
     };
 
     pc.ontrack = (event) => {
+      console.log(event)
       if (videoRef.current) {
         videoRef.current.srcObject = event.streams[0];
       }
     };
 
-    mqttClientRef.current = mqtt.connect('wss://your.mqtt.broker:port');
+    // MQTT setup
+    client.subscribe(`kerberos/device/${deviceKey}`, console.log);
 
-    mqttClientRef.current.on('connect', () => {
-      mqttClientRef.current.subscribe(`kerberos/device/${deviceKey}`);
-    });
 
-    mqttClientRef.current.on('message', (topic, message) => {
-      const event = JSON.parse(message.toString());
+    client.on('message', (topic, messageBuffer) => {
+      console.log('meessage recieve')
+      const event = JSON.parse(messageBuffer.toString());
+      console.log("EVENT", topic, event)
+      if (!event?.value?.session_id || event.value.session_id !== cuuidRef.current) return;
+
       if (event.action === 'receive-hd-answer') {
-        if (event.value.session_id !== cuuidRef.current) return;
-        const answer = JSON.parse(atob(atob(event.value.sdp)));
-        pc.setRemoteDescription(new RTCSessionDescription(answer));
-      } else if (event.action === 'receive-hd-candidates') {
-        if (event.value.session_id !== cuuidRef.current) return;
+        const answer = atob(atob(event.value.sdp));
+        pc.setRemoteDescription(new RTCSessionDescription({ type: 'answer', sdp: answer }))
+          .then(() => console.log('✅ Remote SDP set'))
+          .catch((err) => console.error('❌ Failed to set remote SDP:', err));
+      }
+
+      if (event.action === 'receive-hd-candidates') {
         const candidate = JSON.parse(event.value.candidate);
         if (pc.currentRemoteDescription) {
           pc.addIceCandidate(candidate);
@@ -87,32 +106,36 @@ const useWebRTCStream = ({ deviceKey, cloudKey, changeStatus, encrypted = false,
       }
     });
 
-    const startNegotiation = async () => {
-      const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
+
+    const negotiate = async () => {
+      const offer = await pc.createOffer({ offerToReceiveVideo: true, offerToReceiveAudio: true });
       await pc.setLocalDescription(offer);
+
       const payload = {
         action: 'request-hd-stream',
         device_id: deviceKey,
         value: {
+          timestamp: Math.floor(Date.now() / 1000),
           session_id: cuuidRef.current,
-          session_description: btoa(btoa(JSON.stringify(offer)))
+          session_description: btoa(pc.localDescription.sdp)
         }
       };
-      mqttClientRef.current.publish(`kerberos/agent/${cloudKey}`, JSON.stringify(payload));
+
+      publish(`kerberos/agent/${cloudKey}`, payload);
     };
 
     pc.addTransceiver('video', { direction: 'sendrecv' });
     pc.addTransceiver('audio', { direction: 'sendrecv' });
-    startNegotiation();
 
+    negotiate();
     changeStatus('connecting');
 
     return () => {
-      if (pc) pc.close();
-      if (mqttClientRef.current) mqttClientRef.current.end();
+      pc.close();
+      client.unsubscribe(`kerberos/device/${deviceKey}`);
       changeStatus('disconnected');
     };
-  }, [deviceKey, cloudKey, changeStatus]);
+  }, [connected]);
 
   return {
     videoRef,

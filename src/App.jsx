@@ -20,6 +20,7 @@ import Settings from './pages/settings/index'
 import Groups from './pages/groups/index'
 import GroupDetails from './pages/groups/groupDetails'
 import Area from './pages/area/index'
+import ProtectedRoute from './lib/protectedRoute'
 
 const fetcher = (url) =>
   fetch(baseUrl + url, {
@@ -46,38 +47,40 @@ const App = () => {
           <Route
             path="/"
             element={
-              <MainLayout title={'داشبورد'}>
-                <Home />
-              </MainLayout>
+              <ProtectedRoute>
+                < MainLayout title={'داشبورد'}>
+                  <Home />
+                </MainLayout>
+              </ProtectedRoute>
             }
           />
           <Route
             path="/live"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'پخش زنده'}>
                 <Live />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/records"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'ضبط ها'}>
                 <Records />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/events"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'آخرین رویداد ها'}>
                 <Events />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/wall"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'دیوار ویدئویی'} header={
                 <HStack>
                   {/* <Input />
@@ -85,12 +88,12 @@ const App = () => {
                 </HStack>
               }>
                 <Wall />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/accounts"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'حساب ها'} header={
                 <HStack>
                   {/* <Input />
@@ -98,12 +101,12 @@ const App = () => {
                 </HStack>
               }>
                 <Accounts />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/settings"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'تنظیمات'} header={
                 <HStack>
                   {/* <Input />
@@ -111,7 +114,7 @@ const App = () => {
                 </HStack>
               }>
                 <Settings />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
@@ -122,67 +125,67 @@ const App = () => {
           />
           <Route
             path="/cameras"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'دوربین ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
                 <Input w={'200px'} placeholder='جست و جو...' />
-                <Button>اضافه کردن دیوار</Button>
+                <Button>اضافه کردن دوربین</Button>
               </HStack>
               }>
                 <Cameras />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/groups"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'گروه ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
 
               </HStack>
               }>
                 <Groups />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/groups/:id"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'space-between'}>
 
               </HStack>
               }>
                 <GroupDetails />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/area"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'منطقه ها'} header={<HStack w={'100%'} justifyContent={'space-between'}>
 
               </HStack>
               }>
                 <Area />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/cameras_details/:id"
-            element={
+            element={<ProtectedRoute>
               <MainLayout title={'Home'} header={<HStack w={'100%'} justifyContent={'end'}>
                 <Button colorScheme='blue' onClick={onOpenEditCamera}>ادیت کردن دوربین</Button>
                 <Button variant={'outline'}>دوربین بی صدا</Button>
               </HStack>
               } isOpenEditCamera={isOpenEditCamera} onCloseEditCamera={onCloseEditCamera}>
                 <CamerasDeatils />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
           <Route
             path="/about"
-            element={
+            element={<ProtectedRoute>
               <MainLayout>
                 <About />
-              </MainLayout>
+              </MainLayout> </ProtectedRoute>
             }
           />
 

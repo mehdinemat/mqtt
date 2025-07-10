@@ -6,12 +6,13 @@ import { StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import { baseUrl } from '../../lib/api'
 import axios from 'axios'
+import { MqttProvider } from '../../contexts/mqtt'
 
 
 
 const Index = () => {
 
-  const { data, isLoading } = useSWR(`${baseUrl}devices`)
+  const { data, isLoading } = useSWR(`devices`)
 
   const [filters, setFilters] = useQueryParams({
     group_filter: withDefault(StringParam, 1)
@@ -22,9 +23,9 @@ const Index = () => {
       <SearchLiveBar filters={filters} setFilters={setFilters} />
       <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
         <VideoCard />
+        {/* <VideoCard />
         <VideoCard />
-        <VideoCard />
-        <VideoCard stream={false} />
+        <VideoCard stream={false} /> */}
       </Grid>
     </div>
   )

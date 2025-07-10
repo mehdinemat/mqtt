@@ -6,8 +6,18 @@ import { IoIosArrowBack } from "react-icons/io";
 import HLSPlayer from '../HLSPlayer';
 import NoStream from '../common/noStream'
 import VideoLiveLeftSidebar from '../common/videoLiveLeftSidebar'
+import useWebRTCStream from '../../hooks/useWebRtc';
 
-const VideoCard = ({ stream = true, hasFooter = false , height='100%' , mt='32px' }) => {
+
+const VideoCard = ({ stream = true, hasFooter = false, height = '100%', mt = '32px' }) => {
+
+  const { videoRef, status } = useWebRTCStream({
+    deviceKey: "QekKBQUbBIWVagiCElxwpWYMpBGASo",
+    cloudKey: 'AKIAxxxxxxG5Q',
+    changeStatus: (newStatus) => console.log(newStatus),
+    encrypted: false,
+    profile: null
+  });
 
   const { onClose, onOpen, isOpen } = useDisclosure()
 
@@ -29,7 +39,9 @@ const VideoCard = ({ stream = true, hasFooter = false , height='100%' , mt='32px
         </HStack>
       </CardHeader>
       <CardBody padding={0}>
-        {stream ? <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} /> : <NoStream />}
+        <video ref={videoRef} autoPlay playsInline controls muted />
+
+        {/* {stream ? <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} /> : <NoStream />} */}
       </CardBody>
       {hasFooter && <CardFooter as={VStack} w={'100%'} alignItems={'start'}>
         <Text color={'gray.600'} fontWeight={'400'} fontSize={'14px'}>۲۳:۵۵:۴۴ – ۲۳:۵۳:۴۴</Text>
@@ -43,7 +55,7 @@ const VideoCard = ({ stream = true, hasFooter = false , height='100%' , mt='32px
           <ModalBody>
             <Grid templateColumns='repeat(7, 1fr)' gap={6}>
               <GridItem colSpan={5}>
-                <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} />
+                {/* <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} /> */}
               </GridItem>
               <GridItem colSpan={2}>
                 <VideoLiveLeftSidebar />

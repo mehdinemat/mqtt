@@ -15,10 +15,15 @@
     "@emotion/styled": "^11.14.0",
     "axios": "^1.9.0",
     "calendars": "^0.0.1-alpha",
+    "crypto-js": "^4.2.0",
     "framer-motion": "^12.14.0",
     "hls.js": "^1.6.4",
     "leaflet": "^1.9.4",
+    "mqtt": "^5.13.2",
+    "mqtt-browser": "^4.3.7",
+    "mqtt-packet": "^9.0.2",
     "persian": "^1.0.1",
+    "random-string": "^0.2.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-hook-form": "^7.58.1",
@@ -27,7 +32,8 @@
     "react-multi-date-picker": "^4.5.2",
     "react-router-dom": "^7.6.1",
     "swr": "^2.3.3",
-    "use-query-params": "^2.2.1"
+    "use-query-params": "^2.2.1",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",

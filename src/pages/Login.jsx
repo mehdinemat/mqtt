@@ -1,11 +1,38 @@
 import { Avatar, Box, Button, Center, Checkbox, Divider, HStack, Input, Text, VStack } from '@chakra-ui/react'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { IoPersonOutline } from "react-icons/io5";
+import useSWRMutation from "swr/mutation";
+import axios from 'axios'
+import { baseUrl } from "../lib/api";
+import { useForm } from 'react-hook-form';
+
+
+
+const postRequest = (url, { arg }) => {
+  return axios.post(baseUrl + url, arg)
+}
 
 const Login = () => {
+
+
+  const { trigger: triggerLogin, isLoading: isLoadingLogin, data } = useSWRMutation('login', postRequest)
+
+  const { register: registerLogin, setValue: setValueLogin, getValues: getValuesLogin, control, handleSubmit } = useForm()
+
+  const handleSubmitLogin = (e) => {
+    triggerLogin(e)
+  }
+
+  useEffect(() => {
+    if (data?.data?.data?.token) {
+      localStorage.setItem('token', data?.data?.data?.token)
+      window.location.href = '/'
+    }
+  }, [data])
+
   return (
     <Center height={'100vh'}>
-      <Box as={VStack} height={'534px'} w={'416px'} border={'1px'} borderColor={'gray.200'} padding={'32px'} borderRadius={'15px'}>
+      <Box as={'form'} height={'534px'} w={'416px'} border={'1px'} borderColor={'gray.200'} padding={'32px'} borderRadius={'15px'} onSubmit={handleSubmit(handleSubmitLogin)}>
         <Box
           w="92px"
           h="92px"
@@ -32,11 +59,15 @@ const Login = () => {
         <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
           <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام کاربری یا ایمیل</Text>
           <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} borderRadius={'10px'}
+            {...registerLogin("username")}
+
           />
         </VStack>
         <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
           <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>رمز عبور</Text>
           <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} borderRadius={'10px'}
+            {...registerLogin("password")}
+            type='password'
           />
         </VStack>
         <HStack w={'100%'} alignItems={'start'} mt={'28px'} justifyContent={'space-between'}>
@@ -46,7 +77,7 @@ const Login = () => {
           </HStack>
           <Text fontSize={'12px'} fontWeight={'400'} color={'gray.600'}>فراموشی رمز؟</Text>
         </HStack>
-        <Button colorScheme='blue' w={'100%'} mt={'8px'}>وارد شوید</Button>
+        <Button colorScheme='blue' w={'100%'} mt={'8px'} type='submit'>وارد شوید</Button>
       </Box>
     </Center>
   )
