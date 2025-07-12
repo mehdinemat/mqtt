@@ -93,8 +93,8 @@ const Index = () => {
           <TabPanel>
             <Grid templateColumns="repeat(2, 1fr)" gap={6}>
               <GridItem as={VStack}>
-                <VideoCard height="300px" />
-                <NoStream height="200px" mt="220px" />
+                <VideoCard height="300px" deviceKey={id} />
+                {/* <NoStream height="200px" mt="220px" /> */}
                 <OnvifDetails />
                 <CameraSpecific data={data} />
               </GridItem>

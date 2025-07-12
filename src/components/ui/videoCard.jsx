@@ -26,6 +26,7 @@ import { IoIosArrowBack } from "react-icons/io";
 import useHDStream from "../../hooks/useHDStream";
 import { useSDStream } from "../../hooks/useSDStream";
 import VideoLiveLeftSidebar from "../common/videoLiveLeftSidebar";
+import { useState } from "react";
 
 const VideoCard = ({
   deviceKey,
@@ -34,13 +35,16 @@ const VideoCard = ({
   height = "100%",
   mt = "32px",
 }) => {
-  // const { videoRef, status: statusHD } = useHDStream({
-  //   deviceKey: deviceKey,
-  //   cloudKey: "AKIAxxxxxxG5Q",
-  //   changeStatus: console.log,
-  //   encrypted: false,
-  //   profile: null,
-  // });
+  
+  const [streamType, setStreamType] = useState('sd')
+
+  const { videoRef, status: statusHD } = useHDStream({
+    deviceKey: deviceKey,
+    cloudKey: "AKIAxxxxxxG5Q",
+    changeStatus: console.log,
+    encrypted: false,
+    profile: null,
+  });
   const { image, status: statusSD } = useSDStream({
     deviceKey: deviceKey,
     cloudKey: "AKIAxxxxxxG5Q",
@@ -67,6 +71,7 @@ const VideoCard = ({
           <Text mx={"10px"}>دوربین ۲۳</Text>
           <Badge colorScheme="gray" borderRadius={"26px"} padding={"5px"}>
             <HStack>
+
               <Box h={"5px"} w={"5px"} borderRadius={"50px"} bgColor={"red"} />
               <Text fontSize={"14px"} color={"gray.900"}>
                 زنده_SD
@@ -79,8 +84,27 @@ const VideoCard = ({
         </HStack>
       </CardHeader>
       <CardBody padding={0}>
-        {/* <video ref={videoRef} autoPlay playsInline controls muted /> */}
-        {image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="Live Stream" /> : <p>No image yet</p>}
+        <Box width={'100%'} height={'100%'}>
+          <ButtonGroup
+            dir="ltr"
+            size="sm"
+            isAttached
+            position="absolute"
+            top="80px"
+            left="3"
+            zIndex="1"
+            variant="outline"
+            borderRadius={'28px'}
+            colorScheme="gray"
+            p="1"
+          >
+            <Button bgColor={streamType == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('sd')}>SD</Button>
+            <Button bgColor={streamType == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('hd')}>HD</Button>
+          </ButtonGroup>
+          
+          {streamType == 'hd' && <video ref={videoRef} autoPlay playsInline controls muted  width={'100%'}/>}
+          {streamType == 'sd' && <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="Live Stream" />}
+        </Box>
         {/* <Box position={'relative'}>
           <video
             ref={videoRef}

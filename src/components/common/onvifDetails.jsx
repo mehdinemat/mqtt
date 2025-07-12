@@ -28,7 +28,7 @@ const OnvifDetails = () => {
       border={"1px"}
       borderColor={"gray.200"}
       minHeight={"100px"}
-      mt={6}
+      mt={'400px'}
     >
       <CardHeader>
         <HStack>

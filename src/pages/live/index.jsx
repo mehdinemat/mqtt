@@ -20,28 +20,18 @@ const Index = () => {
 
   return (
     <div>
-      <MqttProvider
-        cloudKey="AKIAxxxxxxG5Q"
-        brokerUrl="wss://mqtt.k.ibagher.ir/mqtt"
-        config={{
-          username: "",
-          password: "",
-          clean: true,
-          clientId: "AKIAxxxxxxG5Q" + "AHBDE",
-        }}
-      >
-        <SearchLiveBar filters={filters} setFilters={setFilters} />
-        <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
-          {
-            data?.map((item) => (
-              item?.analytics?.map((key) => (
 
-                <VideoCard deviceKey={key?.key} />
-              ))
+      {/* <SearchLiveBar filters={filters} setFilters={setFilters} /> */}
+      <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
+        {
+          data?.map((item) => (
+            item?.analytics?.map((key) => (
+
+              <VideoCard deviceKey={key?.key} />
             ))
-          }
-        </Grid>
-      </MqttProvider>
+          ))
+        }
+      </Grid>
 
     </div>
   )
