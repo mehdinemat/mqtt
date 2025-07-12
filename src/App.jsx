@@ -219,7 +219,7 @@ const App = () => {
               element={
                 <ProtectedRoute>
                   <MainLayout
-                    title={"Home"}
+                    title={"جزئیات دوربین"}
                     header={
                       <HStack w={"100%"} justifyContent={"end"}>
                         <Button colorScheme="blue" onClick={onOpenEditCamera}>

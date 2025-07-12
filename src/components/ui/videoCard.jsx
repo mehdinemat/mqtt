@@ -26,17 +26,22 @@ import { IoIosArrowBack } from "react-icons/io";
 import useHDStream from "../../hooks/useHDStream";
 import { useSDStream } from "../../hooks/useSDStream";
 import VideoLiveLeftSidebar from "../common/videoLiveLeftSidebar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import NoStream from "../common/noStream";
 
 const VideoCard = ({
-  deviceKey,
+  deviceKey = '',
   stream = true,
   hasFooter = false,
   height = "100%",
   mt = "32px",
+  name = '', src = '', details
 }) => {
-  
+  console.log(details)
   const [streamType, setStreamType] = useState('sd')
+
+  const navigate = useNavigate()
 
   const { videoRef, status: statusHD } = useHDStream({
     deviceKey: deviceKey,
@@ -53,10 +58,25 @@ const VideoCard = ({
     profile: null,
   });
 
+
   const { onClose, onOpen, isOpen } = useDisclosure();
+
+  const handleClickCamera = (url) => {
+    navigate(`/cameras_details/${url}`)
+  }
+
+  useEffect(() => {
+    setInterval(() => {
+      if (videoRef.current) {
+        videoRef.current.load(); // reloads the video
+        videoRef.current.play(); // optional: start playing after reload
+      }
+    }, [3000])
+  }, [streamType])
 
   return (
     <Card
+
       variant={"outline"}
       w={"100%"}
       border={"1px"}
@@ -68,8 +88,8 @@ const VideoCard = ({
       <CardHeader as={HStack} justifyContent={"space-between"}>
         <HStack>
           <HiOutlineVideoCamera fontSize={"20px"} />
-          <Text mx={"10px"}>دوربین ۲۳</Text>
-          <Badge colorScheme="gray" borderRadius={"26px"} padding={"5px"}>
+          <Text mx={"10px"}>{name}</Text>
+          {!src && <Badge colorScheme="gray" borderRadius={"26px"} padding={"5px"}>
             <HStack>
 
               <Box h={"5px"} w={"5px"} borderRadius={"50px"} bgColor={"red"} />
@@ -77,15 +97,15 @@ const VideoCard = ({
                 زنده_SD
               </Text>
             </HStack>
-          </Badge>
+          </Badge>}
         </HStack>
         <HStack>
-          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" />
+          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} />
         </HStack>
       </CardHeader>
       <CardBody padding={0}>
-        <Box width={'100%'} height={'100%'}>
-          <ButtonGroup
+        {!src ? <Box width={'100%'} height={'100%'}>
+          {((streamType == 'sd' && image) || (streamType == 'hd')) && < ButtonGroup
             dir="ltr"
             size="sm"
             isAttached
@@ -100,11 +120,14 @@ const VideoCard = ({
           >
             <Button bgColor={streamType == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('sd')}>SD</Button>
             <Button bgColor={streamType == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('hd')}>HD</Button>
-          </ButtonGroup>
-          
-          {streamType == 'hd' && <video ref={videoRef} autoPlay playsInline controls muted  width={'100%'}/>}
-          {streamType == 'sd' && <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="Live Stream" />}
-        </Box>
+          </ButtonGroup>}
+
+          {streamType == 'hd' && <video ref={videoRef} autoPlay playsInline controls muted width={'100%'} />}
+          {streamType == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
+        </Box> :
+          <Box width={'100%'} height={'100%'}>
+            <video src={src} height={'100%'} controls/>
+          </Box>}
         {/* <Box position={'relative'}>
           <video
             ref={videoRef}
@@ -132,16 +155,18 @@ const VideoCard = ({
         </Box> */}
         {/* {stream ? <HLSPlayer src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" footer={hasFooter} onClose={onClose} onOpen={onOpen} isOpen={isOpen} /> : <NoStream />} */}
       </CardBody>
-      {hasFooter && (
-        <CardFooter as={VStack} w={"100%"} alignItems={"start"}>
-          <Text color={"gray.600"} fontWeight={"400"} fontSize={"14px"}>
-            ۲۳:۵۵:۴۴ – ۲۳:۵۳:۴۴
-          </Text>
-          <Text color={"gray.500"} fontWeight={"400"} fontSize={"12px"}>
-            ۸ فروردین_ دوربین ۲۳_ منطقه ونک
-          </Text>
-        </CardFooter>
-      )}
+      {
+        hasFooter && (
+          <CardFooter as={VStack} w={"100%"} alignItems={"start"}>
+            <Text color={"gray.600"} fontWeight={"400"} fontSize={"14px"}>
+              {details?.time}
+            </Text>
+            <Text color={"gray.500"} fontWeight={"400"} fontSize={"12px"}>
+              {details?.timestamp}_{name}
+            </Text>
+          </CardFooter>
+        )
+      }
 
       <Modal isOpen={isOpen} onClose={onClose} size={"6xl"}>
         <ModalOverlay />
@@ -159,7 +184,7 @@ const VideoCard = ({
           </ModalBody>
         </ModalContent>
       </Modal>
-    </Card>
+    </Card >
   );
 };
 

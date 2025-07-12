@@ -15,24 +15,22 @@ const Index = () => {
   const { data, isLoading } = useSWR(`devices`)
 
   const [filters, setFilters] = useQueryParams({
-    group_filter: withDefault(StringParam, 4)
+    group_filter: withDefault(StringParam, 3)
   })
 
   return (
     <div>
 
-      {/* <SearchLiveBar filters={filters} setFilters={setFilters} /> */}
+      <SearchLiveBar filters={filters} setFilters={setFilters} />
       <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
         {
           data?.map((item) => (
             item?.analytics?.map((key) => (
-
-              <VideoCard deviceKey={key?.key} />
+              <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} />
             ))
           ))
         }
       </Grid>
-
     </div>
   )
 }
