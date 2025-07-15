@@ -1,4 +1,5 @@
 import { ChakraProvider } from "@chakra-ui/react";
+import generate from "random-string";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { MqttProvider } from "./contexts/mqtt.jsx";
@@ -14,7 +15,7 @@ createRoot(document.getElementById("root")).render(
       username: "",
       password: "",
       clean: true,
-      clientId: "AKIAxxxxxxG5Q" + "AHBDE",
+      clientId: "AKIAxxxxxxG5Q" + generate(),
     }}
   >
     <ChakraProvider theme={theme}>
