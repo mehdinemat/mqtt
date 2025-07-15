@@ -21,17 +21,18 @@ import Login from "./pages/Login";
 import Records from "./pages/records";
 import Settings from "./pages/settings/index";
 import Wall from "./pages/wall";
+import { fetcher } from './lib/api'
 
-const fetcher = (url) =>
-  fetch(baseUrl + url, {
-    headers: {
-      Authorization: 'Bearer ' + localStorage.getItem('token'),
-      "Content-Type": "application/json",
-    },
-  }).then((res) => {
-    if (!res.ok) throw new Error("Network response was not ok");
-    return res.json();
-  });
+// const fetcher = (url) =>
+//   fetch(baseUrl + url, {
+//     headers: {
+//       Authorization: 'Bearer ' + localStorage.getItem('token'),
+//       "Content-Type": "application/json",
+//     },
+//   }).then((res) => {
+//     if (!res.ok) throw new Error("Network response was not ok");
+//     return res.json();
+//   });
 
 const App = () => {
 
