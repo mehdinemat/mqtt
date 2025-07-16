@@ -7,7 +7,7 @@ import { IoAppsOutline } from "react-icons/io5";
 import { IoKeypadOutline } from "react-icons/io5";
 import JalaliDatePicker from '../common/JalaliDatePicker'
 
-const SearchRecordsBar = ({ filters, setFilters }) => {
+const SearchRecordsBar = ({ filters, setFilters, setSearch }) => {
 
   const [date, setDate] = useState();
 
@@ -36,7 +36,7 @@ const SearchRecordsBar = ({ filters, setFilters }) => {
             pointerEvents="none"
             children={<IoSearch color="#A3A3A3" fontSize={'20px'} />}
           />
-          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} />
+          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} onChange={e => setSearch(e.target.value)} />
         </InputGroup>
       </HStack>
     </HStack>

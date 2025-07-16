@@ -47,7 +47,7 @@ const Index = () => {
 
   return (
     <div>
-      <SimpleTable header={header} tableList={tableList} data={dataWall?.data} mutate={mutateWall} />
+      {dataWall?.data && <SimpleTable header={header} tableList={tableList} data={dataWall?.data} mutate={mutateWall} />}
     </div>
   )
 }

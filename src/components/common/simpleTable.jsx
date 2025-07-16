@@ -8,6 +8,7 @@ import useSWRMutation from "swr/mutation";
 import axios from "axios";
 import { baseUrl } from "../../lib/api";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
@@ -17,6 +18,8 @@ const deleteRequest = (url, { arg: { id, ...data } }) => {
 }
 
 export default function SimpleTable({ header, tableList, data, mutate }) {
+
+  const [search, setSearch] = useState('')
 
   const { isOpen, onOpen, onClose } = useDisclosure()
 
@@ -50,9 +53,14 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
     onOpen()
   }
 
+  const filteredData = data.filter(item =>
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
+  console.log(filteredData)
+
   return (
     <TableContainer>
-      <SearchWallBar handleSubmit={handleSubmit} control={control} registerWall={registerWall} isOpen={isOpen} onClose={onClose} onOpen={onOpen} />
+      <SearchWallBar handleSubmit={handleSubmit} control={control} registerWall={registerWall} isOpen={isOpen} onClose={onClose} onOpen={onOpen} setSearch={setSearch} />
       <Table variant="simple" mt={'24px'}>
         <Thead bg="gray.50"> {/* Gray header */}
           <Tr>
@@ -63,7 +71,7 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
         </Thead>
         <Tbody>
           {
-            data?.map((item) => (
+            filteredData?.map((item) => (
               <Tr>
                 <Td>{item?.name}</Td>
                 <Td>{item?.sites?.[0]}</Td>

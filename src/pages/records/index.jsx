@@ -7,7 +7,11 @@ import useSWR from 'swr'
 import useSWRMutation from 'swr/mutation'
 import axios from 'axios'
 import { baseUrl } from '../../lib/api'
+import { VirtuosoGrid } from 'react-virtuoso';
+import { Box, useBreakpointValue } from '@chakra-ui/react';
 
+const CARD_WIDTH = 300;
+const CARD_GAP = 16;
 
 const postRequest = (url, { arg }) => {
 
@@ -30,20 +34,52 @@ const Index = () => {
     trigger({ viewStyle: "grid", sort: "desc" })
   }, [])
 
+  const flattenedData = dataRecord?.data?.data?.flatMap(item => item?.images || []) || [];
+
+  const columns = useBreakpointValue({
+    base: 1,
+    sm: 2,
+    md: 3,
+    lg: 3,
+    xl: 3,
+  });
+
+  const itemContent = (index) => {
+    const item = flattenedData[index];
+    return (
+      <Box p={2}>
+        <VideoCard
+          src={item.src}
+          name={item.instanceName}
+          hasFooter={true}
+          details={item}
+        />
+      </Box>
+    );
+  };
+
   return (
     <div>
       <SearchRecordsBar filters={filters} setFilters={setFilters} />
-      <Grid templateColumns='repeat(3, 1fr)' gap={6}>
-        {console.log(dataRecord)}
-        {
-          dataRecord?.data?.data?.map((item) => (
-            item?.images?.map((key) => (
-              <VideoCard src={key?.src} name={key?.instanceName} hasFooter={true} details={key}/>
-            ))
-          ))
-        }
-      </Grid>
-
+      <VirtuosoGrid
+        style={{ height: '100vh', width: '100%' }}
+        totalCount={flattenedData.length}
+        itemContent={itemContent}
+        components={{
+          List: React.forwardRef(({ style, children }, ref) => (
+            <Box
+              ref={ref}
+              style={style}
+              display="grid"
+              gridTemplateColumns={`repeat(${columns}, 1fr)`}
+              gap={`${CARD_GAP}px`}
+              p={4}
+            >
+              {children}
+            </Box>
+          )),
+        }}
+      />
     </div>
   )
 }

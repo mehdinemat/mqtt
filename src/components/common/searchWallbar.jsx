@@ -4,7 +4,7 @@ import { BsApp } from 'react-icons/bs'
 import { IoAdd, IoAppsOutline, IoGridOutline, IoKeypadOutline, IoSearch } from 'react-icons/io5'
 import WallModal from '../ui/wallModal'
 
-const SearchWallBar = ({ registerWall, control, handleSubmit, onOpen, onClose, isOpen }) => {
+const SearchWallBar = ({ registerWall, control, handleSubmit, onOpen, onClose, isOpen, setSearch }) => {
 
 
   return (
@@ -15,7 +15,7 @@ const SearchWallBar = ({ registerWall, control, handleSubmit, onOpen, onClose, i
             pointerEvents="none"
             children={<IoSearch color="#A3A3A3" fontSize={'20px'} />}
           />
-          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} />
+          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} onChange={e => setSearch(e.target.value)} />
         </InputGroup>
         <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
           <option>منطقه 1</option>

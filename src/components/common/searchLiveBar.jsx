@@ -6,7 +6,7 @@ import { IoGridOutline } from "react-icons/io5";
 import { IoAppsOutline } from "react-icons/io5";
 import { IoKeypadOutline } from "react-icons/io5";
 
-const SeachLiveBar = ({ filters, setFilters }) => {
+const SeachLiveBar = ({ filters, setFilters, setSearch }) => {
   return (
     <HStack w={'100%'} justifyContent={'space-between'}>
       <HStack w={'100%'}>
@@ -15,7 +15,7 @@ const SeachLiveBar = ({ filters, setFilters }) => {
             pointerEvents="none"
             children={<IoSearch color="#A3A3A3" fontSize={'20px'} />}
           />
-          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} />
+          <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} onChange={e => setSearch(e.target.value)} />
         </InputGroup>
         <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
           <option>منطقه 1</option>
@@ -26,9 +26,9 @@ const SeachLiveBar = ({ filters, setFilters }) => {
       </HStack>
       <HStack>
         <IconButton icon={<BsApp />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '1' })} />
-        <IconButton icon={<IoGridOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'}onClick={e => setFilters({ group_filter: '2' })} />
-        <IconButton icon={<IoAppsOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '3' })}/>
-        <IconButton icon={<IoKeypadOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '4' })}/>
+        <IconButton icon={<IoGridOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '2' })} />
+        <IconButton icon={<IoAppsOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '3' })} />
+        <IconButton icon={<IoKeypadOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '4' })} />
       </HStack>
     </HStack>
   )

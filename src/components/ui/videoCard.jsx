@@ -38,7 +38,6 @@ const VideoCard = ({
   mt = "32px",
   name = '', src = '', details
 }) => {
-  console.log(details)
   const [streamType, setStreamType] = useState('sd')
 
   const navigate = useNavigate()
@@ -126,7 +125,7 @@ const VideoCard = ({
           {streamType == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
         </Box> :
           <Box width={'100%'} height={'100%'}>
-            <video src={src} height={'100%'} controls/>
+            <video src={src} height={'100%'} controls />
           </Box>}
         {/* <Box position={'relative'}>
           <video
