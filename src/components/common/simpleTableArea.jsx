@@ -1,13 +1,14 @@
-import { Button, FormControl, Grid, GridItem, HStack, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Spinner, Tab, Table, TableContainer, TabList, TabPanel, TabPanels, Tabs, Tbody, Td, Text, Th, Thead, Tooltip, Tr, useDisclosure, VStack } from '@chakra-ui/react'
+import { Button, FormControl, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Spinner, Tab, Table, TableContainer, TabList, TabPanel, TabPanels, Tabs, Tbody, Td, Text, Th, Thead, Tooltip, Tr, useDisclosure, VStack } from '@chakra-ui/react'
 import React from 'react'
 import { FiEdit2 } from 'react-icons/fi'
-import { IoIosCheckmarkCircle } from 'react-icons/io'
+import { IoIosArrowBack, IoIosCheckmarkCircle } from 'react-icons/io'
 import { IoAdd, IoEyeOutline } from 'react-icons/io5'
 import { PiTrashSimpleLight } from 'react-icons/pi'
 import { IoRemoveCircleSharp } from "react-icons/io5";
 import { Controller, useForm } from 'react-hook-form'
 import MultiSelectComboBox from './MultiSelectCombobox'
 import useSWR from 'swr'
+import { useNavigate } from 'react-router-dom'
 
 const options = [
   { label: 'منطقه ونک', value: 22 },
@@ -17,10 +18,11 @@ const options = [
 
 const SimpleTableArea = ({ header, data }) => {
 
+  const navigate = useNavigate()
+
   const { onOpen, isOpen, onClose } = useDisclosure()
 
   const { data: dataDevice, isLoading: isLsoadingDevice } = useSWR(`devices`)
-
 
   const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit } = useForm({
     defaultValues: {
@@ -37,6 +39,10 @@ const SimpleTableArea = ({ header, data }) => {
 
   const handleEditCamera = () => {
     onOpen()
+  }
+
+  const handleClickCamera = (id) => {
+    navigate(`/area/${id}`)
   }
 
   return (
@@ -57,21 +63,19 @@ const SimpleTableArea = ({ header, data }) => {
             data?.map((item) => (
               <Tr>
                 <Td>{item?.name}</Td>
-                <Td>{item?.username}</Td>
+                <Td>{item?.address?.city} {item?.address?.country}</Td>
                 <Td>{item?.role}</Td>
-                <Td>{item?.groups || 0}</Td>
-                <Td>{item?.devices?.length || 0}</Td>
-                <Td>{item?.isActive ? <IoIosCheckmarkCircle color='green' fontSize={'20px'} /> : <IoRemoveCircleSharp color='red' fontSize={'20px'} />}</Td>
                 <Td><HStack>
-                  <Tooltip label='نمایش'>
-                    <IoEyeOutline fontSize={'15px'} cursor={'pointer'} />
+
+                  <Tooltip label="ویرایش">
+                    <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditCamera()} />
                   </Tooltip>
                   <Tooltip label='حذف'>
                     {<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} />}
                   </Tooltip>
-                  <Tooltip label="ویرایش">
-                    <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditCamera()} />
-                  </Tooltip>
+                  <HStack>
+                    <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(item?.id)} />
+                  </HStack>
                 </HStack></Td>
               </Tr>
 

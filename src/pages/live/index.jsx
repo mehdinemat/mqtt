@@ -1,7 +1,8 @@
 import { Grid, Text } from '@chakra-ui/react'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SearchLiveBar from '../../components/common/searchLiveBar'
 import VideoCard from '../../components/ui/videoCard'
+import VideoCard2 from '../../components/ui/videoCard2'
 import { StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import { baseUrl } from '../../lib/api'
@@ -13,6 +14,8 @@ import { MqttProvider } from '../../contexts/mqtt'
 const Index = () => {
 
   const [search, setSearch] = useState('')
+  const [streamType, setStreamType] = useState([{ type: 'hd', key: '' }])
+
 
   const { data, isLoading } = useSWR(`devices`)
 
@@ -26,6 +29,7 @@ const Index = () => {
     item.analytics[0]?.cameraname?.toLowerCase().includes(search.toLowerCase())
   );
 
+
   return (
     <div>
 
@@ -34,7 +38,7 @@ const Index = () => {
         {
           filteredData && filteredData?.map((item) => (
             item?.analytics?.map((key) => (
-              <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} />
+              streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> : <VideoCard2 deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} />
             ))
           ))
         }

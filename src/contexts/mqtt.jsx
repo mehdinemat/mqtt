@@ -27,7 +27,6 @@ export const MqttProvider = ({ cloudKey, brokerUrl, config, children }) => {
     clientRef.current = client;
 
     client.on("connect", () => {
-      console.log("[MQTT] Connected");
       setConnected(true);
     });
 
@@ -82,12 +81,11 @@ export const MqttProvider = ({ cloudKey, brokerUrl, config, children }) => {
         topic,
         JSON.stringify(message),
         { qos: 0, retain: false },
-        console.log
       );
     } else {
       console.warn("[MQTT] Client not connected; publish aborted.");
     }
-  }, [clientRef.current]);
+  }, []);
 
   const subscribe = useCallback(
     (topic) => {

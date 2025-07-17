@@ -34,11 +34,12 @@ const VideoCard = ({
   deviceKey = '',
   stream = true,
   hasFooter = false,
+  hasHeader = true,
   height = "100%",
   mt = "32px",
-  name = '', src = '', details
+  top = '80px',
+  name = '', src = '', details, streamType, setStreamType
 }) => {
-  const [streamType, setStreamType] = useState('sd')
 
   const navigate = useNavigate()
 
@@ -49,6 +50,7 @@ const VideoCard = ({
     encrypted: false,
     profile: null,
   });
+
   const { image, status: statusSD } = useSDStream({
     deviceKey: deviceKey,
     cloudKey: "AKIAxxxxxxG5Q",
@@ -64,18 +66,10 @@ const VideoCard = ({
     navigate(`/cameras_details/${url}`)
   }
 
-  useEffect(() => {
-    setInterval(() => {
-      if (videoRef.current) {
-        videoRef.current.load(); // reloads the video
-        videoRef.current.play(); // optional: start playing after reload
-      }
-    }, [3000])
-  }, [streamType])
+
 
   return (
     <Card
-
       variant={"outline"}
       w={"100%"}
       border={"1px"}
@@ -84,13 +78,12 @@ const VideoCard = ({
       borderRadius={"15px"}
       mt={mt}
     >
-      <CardHeader as={HStack} justifyContent={"space-between"}>
+      {hasHeader && <CardHeader as={HStack} justifyContent={"space-between"}>
         <HStack>
           <HiOutlineVideoCamera fontSize={"20px"} />
           <Text mx={"10px"}>{name}</Text>
           {!src && <Badge colorScheme="gray" borderRadius={"26px"} padding={"5px"}>
             <HStack>
-
               <Box h={"5px"} w={"5px"} borderRadius={"50px"} bgColor={"red"} />
               <Text fontSize={"14px"} color={"gray.900"}>
                 زنده_SD
@@ -101,15 +94,18 @@ const VideoCard = ({
         <HStack>
           <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} />
         </HStack>
-      </CardHeader>
+      </CardHeader>}
       <CardBody padding={0}>
         {!src ? <Box width={'100%'} height={'100%'}>
-          {((streamType == 'sd' && image) || (streamType == 'hd')) && < ButtonGroup
+          {
+
+          }
+          {((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && < ButtonGroup
             dir="ltr"
             size="sm"
             isAttached
             position="absolute"
-            top="80px"
+            top={top}
             left="3"
             zIndex="1"
             variant="outline"
@@ -117,12 +113,45 @@ const VideoCard = ({
             colorScheme="gray"
             p="1"
           >
-            <Button bgColor={streamType == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('sd')}>SD</Button>
-            <Button bgColor={streamType == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={e => setStreamType('hd')}>HD</Button>
+            <Button bgColor={streamType?.type == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
+              setStreamType((prev) => {
+                const exists = prev.find((s) => s.key === deviceKey);
+                if (exists) {
+                  return prev.map((s) =>
+                    s.key === deviceKey ? { ...s, type: 'sd' } : s
+                  );
+                } else {
+                  return [...prev, { type: 'sd', key: deviceKey }];
+                }
+              });
+            }}>SD</Button>
+            <Button bgColor={streamType?.type == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
+              setStreamType((prev) => {
+                const exists = prev.find((s) => s.key === deviceKey);
+                if (exists) {
+                  return prev.map((s) =>
+                    s.key === deviceKey ? { ...s, type: 'hd' } : s
+                  );
+                } else {
+                  return [...prev, { type: 'hd', key: deviceKey }];
+                }
+              });
+            }}>HD</Button>
           </ButtonGroup>}
 
-          {streamType == 'hd' && <video ref={videoRef} autoPlay playsInline controls muted width={'100%'} />}
-          {streamType == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
+          {streamType?.type === 'hd' && (
+            <video
+              key="hd-video"
+              ref={videoRef}
+              autoPlay
+              playsInline
+              muted
+              controls
+              width="100%"
+              onCanPlay={() => videoRef.current?.play().catch(console.warn)}
+            />
+          )}
+          {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
         </Box> :
           <Box width={'100%'} height={'100%'}>
             <video src={src} height={'100%'} controls />

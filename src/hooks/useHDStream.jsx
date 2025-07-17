@@ -18,7 +18,6 @@ const useHDStream = ({
 
   useEffect(() => {
     if (!connected) return;
-    console.log("CONNECTED", connected);
     changeStatus(deviceKey, "pending");
 
     const turnServer = "turn:turn2.ibagher.ir:8443";
@@ -41,12 +40,10 @@ const useHDStream = ({
     pc.onicecandidateerror = console.log;
 
     pc.oniceconnectionstatechange = () => {
-      console.log("ICE State:", pc.iceConnectionState);
     };
 
     pc.onconnectionstatechange = () => {
       const newState = pc.connectionState;
-      console.log("Connection State:", newState);
       setStatus(newState);
       changeStatus(newState);
 

@@ -21,6 +21,7 @@ import Login from "./pages/Login";
 import Records from "./pages/records";
 import Settings from "./pages/settings/index";
 import Wall from "./pages/wall";
+import Details from './pages/area/details'
 import { fetcher } from './lib/api'
 
 // const fetcher = (url) =>
@@ -149,12 +150,6 @@ const App = () => {
                 <ProtectedRoute>
                   <MainLayout
                     title={"دوربین ها"}
-                    header={
-                      <HStack w={"100%"} justifyContent={"space-between"}>
-                        <Input w={"200px"} placeholder="جست و جو..." />
-                        <Button>اضافه کردن دوربین</Button>
-                      </HStack>
-                    }
                   >
                     <Cameras />
                   </MainLayout>{" "}
@@ -211,6 +206,24 @@ const App = () => {
                     }
                   >
                     <Area />
+                  </MainLayout>{" "}
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/area/:id"
+              element={
+                <ProtectedRoute>
+                  <MainLayout
+                    title={"منطقه ها"}
+                    header={
+                      <HStack
+                        w={"100%"}
+                        justifyContent={"space-between"}
+                      ></HStack>
+                    }
+                  >
+                    <Details />
                   </MainLayout>{" "}
                 </ProtectedRoute>
               }

@@ -1,5 +1,5 @@
-import { Badge, HStack, IconButton, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tooltip, Tr } from '@chakra-ui/react'
-import React from 'react'
+import { Badge, Button, HStack, IconButton, Input, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tooltip, Tr } from '@chakra-ui/react'
+import React, { useState } from 'react'
 import { FiEdit2 } from 'react-icons/fi'
 import { IoIosCheckmarkCircle } from 'react-icons/io'
 import { IoCheckmarkDone, IoClose, IoEyeOutline } from 'react-icons/io5'
@@ -14,13 +14,24 @@ const Index = () => {
   const navigate = useNavigate()
   const { data: dataDevice, isLoading: isLoadingDevice } = useSWR(`devices`)
 
+  const [search, setSearch] = useState('')
 
   const handleCameraDetails = (item) => {
     navigate(`/cameras_details/${item?.key}`)
   }
 
+  console.log(dataDevice)
+  const filteredData = dataDevice && dataDevice.filter(item =>
+    item.analytics[0]?.cameraname?.toLowerCase().includes(search.toLowerCase())
+  );
+  console.log(filteredData)
+
   return (
     <div>
+      <HStack w={"100%"} justifyContent={"space-between"}>
+        <Input w={"200px"} placeholder="جست و جو..." onChange={e => setSearch(e.target.value)} />
+        <Button>اضافه کردن دوربین</Button>
+      </HStack>
       <TableContainer>
         <Table variant="simple" mt={'24px'}>
           <Thead bg="gray.50"> {/* Gray header */}
@@ -36,7 +47,7 @@ const Index = () => {
           </Thead>
           <Tbody>
             {
-              dataDevice?.map((item) => (
+              filteredData?.map((item) => (
                 <Tr>
                   <Td>{item?.analytics?.[0]?.cameraname}</Td>
                   <Td>{item?.analytics?.[0]?.address?.region}</Td>

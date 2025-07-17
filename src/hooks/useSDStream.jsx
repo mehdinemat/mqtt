@@ -6,15 +6,15 @@ export function useSDStream({
   cloudKey,
   encrypted = false,
   profile = null,
-  changeStatus = () => {},
+  changeStatus = () => { },
 }) {
   const { client, connected, publish, subscribe } = useMqtt();
   const [image, setImage] = useState(null);
   const [status, setStatus] = useState("pending");
 
   const timerRef = useRef(null);
- 
-  const topic = `kerberos/hub/${cloudKey}`;
+
+  const topic = `kerberos/agent/${cloudKey}`;
 
   const updateStatus = (newStatus) => {
     setStatus(newStatus);
@@ -34,7 +34,6 @@ export function useSDStream({
           timestamp: Math.floor(Date.now() / 1000),
         },
       };
-
       publish(topic, payload, { qos: 2, retain: false });
     };
 
