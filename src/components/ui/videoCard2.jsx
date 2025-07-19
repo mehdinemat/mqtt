@@ -92,7 +92,7 @@ const VideoCard2 = ({
           </Badge>}
         </HStack>
         <HStack>
-          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} />
+          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} variant={'ghost'} />
         </HStack>
       </CardHeader>}
       <CardBody padding={0}>

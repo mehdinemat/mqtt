@@ -65,16 +65,19 @@ const SimpleTableArea = ({ header, data }) => {
                 <Td>{item?.name}</Td>
                 <Td>{item?.address?.city} {item?.address?.country}</Td>
                 <Td>{item?.role}</Td>
-                <Td><HStack>
+                <Td><HStack gap={0}>
 
                   <Tooltip label="ویرایش">
-                    <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditCamera()} />
+                    <IconButton icon={<FiEdit2 fontSize={'15px'} cursor={'pointer'} />} colorScheme="gray" variant={'ghost'} onClick={e => handleEditCamera()} />
+
                   </Tooltip>
                   <Tooltip label='حذف'>
-                    {<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} />}
+                    {
+                      <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} />} colorScheme="gray" variant={'ghost'} />
+                    }
                   </Tooltip>
                   <HStack>
-                    <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(item?.id)} />
+                    <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(item?.id)} variant={'ghost'} />
                   </HStack>
                 </HStack></Td>
               </Tr>

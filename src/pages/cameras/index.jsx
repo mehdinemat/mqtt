@@ -30,7 +30,7 @@ const Index = () => {
     <div>
       <HStack w={"100%"} justifyContent={"space-between"}>
         <Input w={"200px"} placeholder="جست و جو..." onChange={e => setSearch(e.target.value)} />
-        <Button>اضافه کردن دوربین</Button>
+        {/* <Button>اضافه کردن دوربین</Button> */}
       </HStack>
       <TableContainer>
         <Table variant="simple" mt={'24px'}>

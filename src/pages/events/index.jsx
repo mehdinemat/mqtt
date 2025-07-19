@@ -36,7 +36,7 @@ const Index = () => {
 
 
   const [filters, setFilters] = useQueryParams({
-    camera_selected: withDefault(StringParam, '')
+    camera_selected: withDefault(StringParam, 'JSliFLuPcppSHOoKACGUqhGHsXGCPz')
   })
 
   const getDayTimestamps = (dateStr) => {
@@ -85,11 +85,11 @@ const Index = () => {
       <SearchRecordsBar filters={filters} setFilters={setFilters} date={date} setDate={setDate} />
       <Grid templateColumns='repeat(1, 1fr)' gap={6} mt={'32px'}>
 
-        <Box border="1px solid #ccc" borderRadius="8px" overflow="hidden" p={4}>
-          <Flex direction={{ base: "column", md: "row" }} gap={4} position={'relative'} height={'500px'}>
+        <Box border="1px solid #ccc" borderRadius="8px" overflow="hidden" p={4} padding={'40px'}>
+          <Flex direction={{ base: "column", md: "row" }} gap={4} position={'relative'} height={'600px'}>
 
             {/* Right: Time List */}
-            <Box flex="1" maxH="auto" overflowY="auto">
+            <Box flex="1" maxH="600px" overflowY="auto">
               <VStack align="stretch" spacing={2}>
                 {!isMutating ? dataEvent?.data?.data?.map((it) => (it?.media_fragments?.map((val, idx) => (
                   <Button
@@ -109,7 +109,7 @@ const Index = () => {
               </VStack>
             </Box>
 
-            <Box flex="2">
+            <Box flex="2" height={'200px'}>
               <video
                 ref={videoRef}
                 controls

@@ -20,6 +20,8 @@ import PieChart from '../../components/ui/pieChart'
 import SimpleTableArea from '../../components/common/simpleTableArea'
 import SimpleTableAreaDetails from '../../components/common/simpleTableAreaDetails'
 import { IoSearch } from 'react-icons/io5'
+import VideoCard2 from '../../components/ui/videoCard2'
+import { StringParam, useQueryParams, withDefault } from 'use-query-params'
 
 const header = [
   { label: 'نام', key: 'name' },
@@ -34,7 +36,16 @@ const header = [
 
 const Details = () => {
 
+  const [filters, setFilters] = useQueryParams({
+      group_filter: withDefault(StringParam, 3)
+    })
+
   const [search, setSearch] = useState('')
+
+  const [streamType, setStreamType] = useState([{ type: 'hd', key: '' }])
+
+
+  const { data, isLoading } = useSWR(`devices`)
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`groups`)
 
@@ -49,9 +60,11 @@ const Details = () => {
     item.analytics[0]?.cameraname?.toLowerCase().includes(search.toLowerCase())
   );
 
+
+
   return (
     <div>
-      
+
       <Tabs variant="soft-rounded" colorScheme="green">
         <TabList
           bgColor={"gray.50"}
@@ -114,19 +127,14 @@ const Details = () => {
             </Grid>
           </TabPanel>
           <TabPanel>
-            <Grid templateColumns="repeat(4, 1fr)" gap={6}>
-              <GridItem>
-                <VideoCard />
-              </GridItem>
-              <GridItem>
-                <VideoCard />
-              </GridItem>
-              <GridItem>
-                <VideoCard />
-              </GridItem>
-              <GridItem>
-                <VideoCard />
-              </GridItem>
+            <Grid templateColumns={`repeat(${filters?.group_filter}, 1fr)`} gap={6}>
+              {
+                filteredData && filteredData?.map((item) => (
+                  item?.analytics?.map((key) => (
+                    streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> : <VideoCard2 deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} />
+                  ))
+                ))
+              }
             </Grid>
           </TabPanel>
         </TabPanels>

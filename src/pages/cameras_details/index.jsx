@@ -93,7 +93,7 @@ const Index = () => {
           <TabPanel>
             <Grid templateColumns="repeat(2, 1fr)" gap={6}>
               <GridItem as={VStack}>
-                <VideoCard height="300px" deviceKey={id} />
+                <VideoCard height="300px" deviceKey={id} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" src={false} streamType={{ type: 'hd', key: '' }} />
                 {/* <NoStream height="200px" mt="220px" /> */}
                 <OnvifDetails />
                 <CameraSpecific data={data} />

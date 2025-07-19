@@ -23,7 +23,7 @@ const SearchRecordsBar = ({ filters, setFilters, setSearch, date, setDate }) => 
           <option>منطقه 3</option>
           <option>منطقه 4</option>
         </Select>
-        <Select dir='ltr' w={'111px'} borderRadius={'8px'} onChange={e => setFilters({ camera_selected: e.target.value })}>
+        <Select dir='ltr' w={'111px'} borderRadius={'8px'} onChange={e => setFilters({ camera_selected: e.target.value })} value={filters?.camera_selected}>
           {
             dataDevice?.map((it) => (
               <option value={it?.analytics?.[0]?.key}>{it?.analytics?.[0]?.cameraname}</option>

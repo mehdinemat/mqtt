@@ -93,7 +93,7 @@ const VideoCard = ({
           </Badge>}
         </HStack>
         <HStack>
-          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} />
+          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} variant={'ghost'} />
         </HStack>
       </CardHeader>}
       <CardBody padding={0}>
@@ -154,9 +154,9 @@ const VideoCard = ({
           {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
         </Box> :
           <Box width={'100%'} height={'100%'}>
-            <video src={src} height={'100%'} controls />
+            <video src={src} height={'100%'} width={'100%'} controls />
           </Box>
-          }
+        }
         {/* <Box position={'relative'}>
           <video
             ref={videoRef}
