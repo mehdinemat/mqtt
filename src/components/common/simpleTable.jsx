@@ -9,6 +9,7 @@ import axios from "axios";
 import { baseUrl } from "../../lib/api";
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
@@ -18,6 +19,8 @@ const deleteRequest = (url, { arg: { id, ...data } }) => {
 }
 
 export default function SimpleTable({ header, tableList, data, mutate }) {
+
+  const navigate = useNavigate()
 
   const [search, setSearch] = useState('')
 
@@ -63,6 +66,9 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
     }
   }, [isOpen])
 
+  const handleClickViewVideo = (key) => {
+    window.open(`/wall/${key}`, '_blank')
+  }
 
 
   return (
@@ -77,6 +83,7 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
           </Tr>
         </Thead>
         <Tbody>
+          {console.log(filteredData)}
           {
             filteredData?.map((item) => (
               <Tr>
@@ -87,7 +94,7 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
                 <Td><IoIosCheckmarkCircle color='green' fontSize={'20px'} /></Td>
                 <Td><HStack gap={0}>
                   <Tooltip label='نمایش'>
-                    <IconButton icon={<IoEyeOutline fontSize={'15px'} cursor={'pointer'} />} variant={'ghost'} colorScheme="gray" />
+                    <IconButton icon={<IoEyeOutline fontSize={'15px'} cursor={'pointer'} />} variant={'ghost'} colorScheme="gray" onClick={e => handleClickViewVideo(item?.short_link)} />
                   </Tooltip>
                   <Tooltip label='حذف'>
                     {isMutatingDelete

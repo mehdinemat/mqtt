@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import SearchRecordsBar from '../../components/common/searchRecordsBar'
-import { useQueryParams } from 'use-query-params'
+import { StringParam, useQueryParams, withDefault } from 'use-query-params'
 import VideoCard from '../../components/ui/videoCard'
-import { Grid } from '@chakra-ui/react'
+import { Center, Grid, Text } from '@chakra-ui/react'
 import useSWR from 'swr'
 import useSWRMutation from 'swr/mutation'
 import axios from 'axios'
@@ -24,7 +24,7 @@ const postRequest = (url, { arg }) => {
 const Index = () => {
 
   const [filters, setFilters] = useQueryParams({
-
+    camera_selected: withDefault(StringParam, 'JSliFLuPcppSHOoKACGUqhGHsXGCPz')
   })
 
   const getDefaultGregorianDate = () => {
@@ -44,8 +44,8 @@ const Index = () => {
   const { trigger, data: dataRecord, isLoading: isLoadingRecord } = useSWRMutation(`media`, postRequest)
 
   useEffect(() => {
-    trigger({ viewStyle: "grid", sort: "desc", dates: [date] })
-  }, [date])
+    trigger({ viewStyle: "grid", sort: "desc", dates: [date], instances: [filters?.camera_selected || 'JSliFLuPcppSHOoKACGUqhGHsXGCPz'] })
+  }, [date, filters])
 
 
   const flattenedData = dataRecord?.data?.data?.flatMap(item => item?.images || []) || [];
@@ -75,7 +75,7 @@ const Index = () => {
   return (
     <div>
       <SearchRecordsBar filters={filters} setFilters={setFilters} date={date} setDate={setDate} />
-      <VirtuosoGrid
+      {flattenedData.length ? <VirtuosoGrid
         style={{ height: '100vh', width: '100%' }}
         totalCount={flattenedData.length}
         itemContent={itemContent}
@@ -93,7 +93,7 @@ const Index = () => {
             </Box>
           )),
         }}
-      />
+      /> : <Center height={'calc( 100vh - 300px )'}><Text>موردی یافت نشد!</Text></Center>}
     </div>
   )
 }

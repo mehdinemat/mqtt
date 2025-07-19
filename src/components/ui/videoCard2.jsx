@@ -40,7 +40,7 @@ const VideoCard2 = ({
   top = '80px',
   name = '', src = '', details, streamType, setStreamType, st
 }) => {
-
+  console.log(deviceKey)
   const navigate = useNavigate()
 
   const { videoRef, status: statusHD } = useHDStream({

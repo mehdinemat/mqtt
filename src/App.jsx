@@ -22,6 +22,7 @@ import Records from "./pages/records";
 import Settings from "./pages/settings/index";
 import Wall from "./pages/wall";
 import Details from './pages/area/details'
+import WallDetails from './pages/wall/details'
 import { fetcher } from './lib/api'
 
 // const fetcher = (url) =>
@@ -104,6 +105,15 @@ const App = () => {
                   >
                     <Wall />
                   </MainLayout>{" "}
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/wall/:id"
+              element={
+                <ProtectedRoute>
+
+                  <WallDetails />
                 </ProtectedRoute>
               }
             />

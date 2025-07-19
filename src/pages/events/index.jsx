@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import SearchRecordsBar from '../../components/common/searchRecordsBar'
 import { StringParam, useQueryParams, withDefault } from 'use-query-params'
 import VideoCard from '../../components/ui/videoCard'
-import { Box, Button, Center, Flex, Grid, Spinner, VStack } from '@chakra-ui/react'
+import { Box, Button, Center, Flex, Grid, Spinner, Text, VStack } from '@chakra-ui/react'
 import useSWR from 'swr'
 import axios from 'axios'
 import { baseUrl } from '../../lib/api'
@@ -90,7 +90,7 @@ const Index = () => {
 
             {/* Right: Time List */}
             <Box flex="1" maxH="600px" overflowY="auto">
-              <VStack align="stretch" spacing={2}>
+              {dataEvent?.data?.data?.length ? <VStack align="stretch" spacing={2}>
                 {!isMutating ? dataEvent?.data?.data?.map((it) => (it?.media_fragments?.map((val, idx) => (
                   <Button
                     key={idx}
@@ -106,7 +106,7 @@ const Index = () => {
                     {convertTimestampToTime(val?.timestamp)}
                   </Button>
                 )))) : <Center><Spinner /></Center>}
-              </VStack>
+              </VStack> : <Text fontWeight={'bold'}>موردی یافت نشد!</Text>}
             </Box>
 
             <Box flex="2" height={'200px'}>
