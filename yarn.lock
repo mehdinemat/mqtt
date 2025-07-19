@@ -1134,6 +1134,11 @@ dav@1.1.1:
     xmldom "0.1.19"
     xmlhttprequest "1.6.0"
 
+dayjs@^1.11.13:
+  version "1.11.13"
+  resolved "https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz#92430b0139055c3ebb60150aa13e860a4b5a366c"
+  integrity sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==
+
 debug@0.8.1:
   version "0.8.1"
   resolved "https://registry.npmjs.org/debug/-/debug-0.8.1.tgz#20ff4d26f5e422cb68a1bacbbb61039ad8c1c130"
@@ -1709,6 +1714,11 @@ isexe@^2.0.0:
   version "2.0.0"
   resolved "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz#e8fbf374dc556ff8947a10dcb0572d633f2cfa10"
   integrity sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==
+
+jalaliday@^3.1.0:
+  version "3.1.0"
+  resolved "https://registry.npmjs.org/jalaliday/-/jalaliday-3.1.0.tgz#c048f3753ed1cd6e85de1c4bc3db4c5a43deed57"
+  integrity sha512-waxCecXw1YAyxB8OgpRITWWXHn/tWCeR3qgW71kD4/tusPbbs3ilSvkfOCN2e5wdUS/XyAPxY9WRubuIb5rtzg==
 
 js-sdsl@4.3.0:
   version "4.3.0"

@@ -28,9 +28,8 @@ const SimpelTableGroup = ({ header, data }) => {
                 <Td>{item?.name}</Td>
                 <Td>{item?.username}</Td>
                 <Td>{item?.role}</Td>
-                <Td>{item?.groups || 0}</Td>
-                <Td>{item?.devices?.length || 0}</Td>
                 <Td>{item?.isActive ? <IoIosCheckmarkCircle color='green' fontSize={'20px'} /> : <IoRemoveCircleSharp color='red' fontSize={'20px'} />}</Td>
+                <Td>{item?.devices?.length || 0}</Td>
                 <Td><HStack>
                   <Tooltip label='نمایش'>
                     <IoEyeOutline fontSize={'15px'} cursor={'pointer'} />

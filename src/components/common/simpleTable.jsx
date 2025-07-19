@@ -1,4 +1,4 @@
-import { Table, Thead, Tbody, Tr, Th, Td, TableContainer, HStack, Tooltip, Spinner, useDisclosure } from "@chakra-ui/react";
+import { Table, Thead, Tbody, Tr, Th, Td, TableContainer, HStack, Tooltip, Spinner, useDisclosure, IconButton } from "@chakra-ui/react";
 import SearchWallBar from './searchWallbar'
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { IoEyeOutline } from "react-icons/io5";
@@ -8,7 +8,7 @@ import useSWRMutation from "swr/mutation";
 import axios from "axios";
 import { baseUrl } from "../../lib/api";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
@@ -23,7 +23,7 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
 
   const { isOpen, onOpen, onClose } = useDisclosure()
 
-  const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit } = useForm({
+  const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit, reset } = useForm({
     defaultValues: {
       isActive: 0,
       header: 0,
@@ -47,16 +47,23 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
   }
 
   const handleEditWall = (item) => {
+    onOpen()
     setValueWall('name', item?.name)
     setValueWall('description', item?.description)
     setValueWall('pass_code', item?.pass_code)
-    onOpen()
   }
 
   const filteredData = data.filter(item =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
-  console.log(filteredData)
+
+  useEffect(() => {
+    if (!isOpen) {
+      reset()
+    }
+  }, [isOpen])
+
+
 
   return (
     <TableContainer>
@@ -78,15 +85,18 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
                 <Td>{item?.cameras?.[0]}</Td>
                 <Td>{item?.groups?.[0]}</Td>
                 <Td><IoIosCheckmarkCircle color='green' fontSize={'20px'} /></Td>
-                <Td><HStack>
+                <Td><HStack gap={0}>
                   <Tooltip label='نمایش'>
-                    <IoEyeOutline fontSize={'15px'} cursor={'pointer'} />
+                    <IconButton icon={<IoEyeOutline fontSize={'15px'} cursor={'pointer'} />} variant={'ghost'} colorScheme="gray" />
                   </Tooltip>
                   <Tooltip label='حذف'>
-                    {isMutatingDelete ? <Spinner /> : <PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item?.id)} />}
+                    {isMutatingDelete
+                      ? <Spinner />
+                      : <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item?.id)} />} variant={'ghost'} colorScheme="gray" />
+                    }
                   </Tooltip>
-                  <Tooltip label="ویرایش">
-                    <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditWall(item)} />
+                  <Tooltip label="ویرایش" >
+                    <IconButton icon={<FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditWall(item)} />} variant={'ghost'} colorScheme="gray" />
                   </Tooltip>
                 </HStack></Td>
               </Tr>

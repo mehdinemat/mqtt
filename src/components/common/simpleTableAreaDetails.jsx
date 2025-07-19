@@ -13,6 +13,7 @@ import useSWR from "swr";
 import { useNavigate } from "react-router-dom";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 import VideoCard from "../ui/videoCard";
+import { useState } from "react";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
@@ -36,6 +37,9 @@ const options = [
 export default function simpleTableAreaDetails({ header, tableList, data, mutate }) {
   const toast = useToast()
   const navigate = useNavigate()
+
+  const [streamType, setStreamType] = useState([{ type: 'hd', key: '' }])
+
 
   const { isOpen, onOpen, onClose } = useDisclosure()
 
@@ -128,8 +132,8 @@ export default function simpleTableAreaDetails({ header, tableList, data, mutate
                     <PopoverContent>
                       <PopoverArrow />
                       <PopoverBody>
-                        <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" />
 
+                        <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'hd', key: '' }} st={streamType} src={false} />
                       </PopoverBody>
                     </PopoverContent>
                   </Popover>

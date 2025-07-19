@@ -18,10 +18,8 @@ import SimpleTableAccount from '../../components/common/simpleTableAccounts'
 
 const header = [
   { label: 'نام', key: 'name' },
-  { label: 'آخرین فعالیت', key: 'state' },
-  { label: 'بیشترین فعالیت', key: 'camera' },
-  { label: 'وضعیت', key: 'group' },
-  { label: 'Devices', key: 'group' },
+  { label: 'نام گروه', key: 'state' },
+  { label: 'دوربین', key: 'camera' },
   { label: '', key: 'action' },
 
 ]
@@ -29,14 +27,11 @@ const header = [
 
 const Index = () => {
 
-  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`groups`)
 
   const { data: dataWall, isLoading: isLoadingWall, mutate: mutateWall } = useSWR(`user/accounts`)
 
-  const { data: dataStatistics, isLoading: isLoadingStatistics } = useSWR(`tasks/statistics`)
-  const { data: dataDeviceStatistics, isLoading: isLoadingDeviceStatistics } = useSWR(`devices/meta/statistics`)
-  const { data: dataDevice, isLoading: isLoadingDevice } = useSWR(`devices`)
-  const { data: dataSites, isLoading: isLoadingSites } = useSWR(`sites`)
+  
+
 
   return (
     <div>
@@ -57,7 +52,7 @@ const Index = () => {
           >
             دوربین ها
           </Tab>
-          <Tab
+          {/* <Tab
             _selected={{
               bg: "white",
               color: "gray.900",
@@ -66,21 +61,21 @@ const Index = () => {
             }}
           >
             منطقه ها
-          </Tab>
+          </Tab> */}
         </TabList>
 
         <TabPanels>
           <TabPanel as={VStack} gap={6} w={'100%'}>
-            <SimpleTableAccount header={header} data={dataWall} mutate={mutateWall} />
+            <SimpleTableAccount header={header} data={dataWall} mutate={mutateWall} group={true} />
 
-          </TabPanel>
-          <TabPanel>
+        </TabPanel>
+          {/* <TabPanel>
             <Grid templateColumns="repeat(1, 1fr)" gap={6}>
               <GridItem>
                 <SimpleTableGroup header={header} data={dataGroup} />
               </GridItem>
             </Grid>
-          </TabPanel>
+          </TabPanel> */}
         </TabPanels>
       </Tabs>
     </div>

@@ -1,15 +1,17 @@
 import { HStack, IconButton, Input, InputGroup, InputLeftElement, InputRightElement, Select } from '@chakra-ui/react'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { IoSearch } from 'react-icons/io5'
 import { BsApp } from "react-icons/bs";
 import { IoGridOutline } from "react-icons/io5";
 import { IoAppsOutline } from "react-icons/io5";
 import { IoKeypadOutline } from "react-icons/io5";
 import JalaliDatePicker from '../common/JalaliDatePicker'
+import useSWR from 'swr';
 
-const SearchRecordsBar = ({ filters, setFilters, setSearch }) => {
+const SearchRecordsBar = ({ filters, setFilters, setSearch, date, setDate }) => {
 
-  const [date, setDate] = useState();
+  const { data: dataDevice, isLoading: isLsoadingDevice } = useSWR(`devices`)
+
 
 
   return (
@@ -21,11 +23,12 @@ const SearchRecordsBar = ({ filters, setFilters, setSearch }) => {
           <option>منطقه 3</option>
           <option>منطقه 4</option>
         </Select>
-        <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
-          <option>دوربین</option>
-          <option>دوربین</option>
-          <option>دوربین</option>
-          <option>دوربین</option>
+        <Select dir='ltr' w={'111px'} borderRadius={'8px'} onChange={e => setFilters({ camera_selected: e.target.value })}>
+          {
+            dataDevice?.map((it) => (
+              <option value={it?.analytics?.[0]?.key}>{it?.analytics?.[0]?.cameraname}</option>
+            ))
+          }
         </Select>
         <JalaliDatePicker value={date} onChange={setDate} />
 

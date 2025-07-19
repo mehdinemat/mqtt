@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import SearchRecordsBar from '../../components/common/searchRecordsBar'
 import { useQueryParams } from 'use-query-params'
 import VideoCard from '../../components/ui/videoCard'
@@ -27,12 +27,26 @@ const Index = () => {
 
   })
 
+  const getDefaultGregorianDate = () => {
+    const today = new Date();
+
+    const day = String(today.getDate()).padStart(2, "0");
+    const month = String(today.getMonth() + 1).padStart(2, "0"); // Months are 0-based
+    const year = today.getFullYear();
+
+    return `${day}-${month}-${year}`;
+  };
+
+
+  const [date, setDate] = useState(getDefaultGregorianDate());
+
   const { data, isLoading } = useSWR(`devices`)
   const { trigger, data: dataRecord, isLoading: isLoadingRecord } = useSWRMutation(`media`, postRequest)
 
   useEffect(() => {
-    trigger({ viewStyle: "grid", sort: "desc" })
-  }, [])
+    trigger({ viewStyle: "grid", sort: "desc", dates: [date] })
+  }, [date])
+
 
   const flattenedData = dataRecord?.data?.data?.flatMap(item => item?.images || []) || [];
 
@@ -60,7 +74,7 @@ const Index = () => {
 
   return (
     <div>
-      <SearchRecordsBar filters={filters} setFilters={setFilters} />
+      <SearchRecordsBar filters={filters} setFilters={setFilters} date={date} setDate={setDate} />
       <VirtuosoGrid
         style={{ height: '100vh', width: '100%' }}
         totalCount={flattenedData.length}

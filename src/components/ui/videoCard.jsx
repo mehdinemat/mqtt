@@ -43,6 +43,7 @@ const VideoCard = ({
 
   const navigate = useNavigate()
 
+
   const { videoRef, status: statusHD } = useHDStream({
     deviceKey: deviceKey,
     cloudKey: "AKIAxxxxxxG5Q",
@@ -138,7 +139,6 @@ const VideoCard = ({
               });
             }}>HD</Button>
           </ButtonGroup>}
-
           {streamType?.type === 'hd' && (
             <video
               key="hd-video"
@@ -155,7 +155,8 @@ const VideoCard = ({
         </Box> :
           <Box width={'100%'} height={'100%'}>
             <video src={src} height={'100%'} controls />
-          </Box>}
+          </Box>
+          }
         {/* <Box position={'relative'}>
           <video
             ref={videoRef}

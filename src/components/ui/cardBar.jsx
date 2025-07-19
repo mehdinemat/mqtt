@@ -1,7 +1,7 @@
 import { Badge, Card, CardBody, CardHeader, HStack, Text } from '@chakra-ui/react'
 import React from 'react'
 
-const CardBar = ({ bgcolor, data, title, total }) => {
+const CardBar = ({ bgcolor, data, title, total, multi = true }) => {
   return (
     <Card borderRadius={'15px'} bgColor={bgcolor} border={'1px'} borderColor={'white'}>
       <CardHeader>
@@ -9,7 +9,7 @@ const CardBar = ({ bgcolor, data, title, total }) => {
       </CardHeader>
       <CardBody as={HStack}>
         <Text fontSize={'48px'} fontWeight={'700'}>{data}</Text>
-        <Badge bgColor={'white'} color={'gray.600'} borderRadius={'15px'} p={'5px'}>از {total}</Badge>
+        {multi && <Badge bgColor={'white'} color={'gray.600'} borderRadius={'15px'} p={'5px'}>از {total}</Badge>}
       </CardBody>
     </Card>
   )
