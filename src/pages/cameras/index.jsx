@@ -10,6 +10,7 @@ import { PiTrashSimpleThin } from "react-icons/pi";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 import { useNavigate } from 'react-router-dom'
 import VideoCard from '../../components/ui/videoCard'
+import toPersianDigits from '../../components/common/PersianNumberConverter'
 
 const Index = () => {
   const navigate = useNavigate()
@@ -53,7 +54,7 @@ const Index = () => {
             {
               filteredData?.map((item) => (
                 <Tr>
-                  <Td>{item?.analytics?.[0]?.cameraname}</Td>
+                  <Td>{toPersianDigits(item?.analytics?.[0]?.cameraname)}</Td>
                   <Td>{item?.analytics?.[0]?.address?.region}</Td>
                   <Td ></Td>
                   <Td></Td>
@@ -68,7 +69,7 @@ const Index = () => {
                         <PopoverArrow />
                         <PopoverBody>
 
-                          <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'hd', key: '' }} st={streamType} src={false} />
+                          <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'sd', key: '' }} st={streamType} src={false} haveQuality={false}/>
                         </PopoverBody>
                       </PopoverContent>
                     </Popover>

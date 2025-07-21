@@ -32,7 +32,7 @@ const Home = () => {
         <CardBar bgcolor={'#FFEBEC'} title={'دوربین های آنلاین'} data={dataDeviceStatistics?.data?.online} total={dataDeviceStatistics?.data?.total} />
         <CardBar bgcolor={'#EBF1FF'} title={'سایت های آنلاین'} data={dataStatistics?.data?.open} total={dataStatistics?.data?.total} />
         <CardBar bgcolor={'#FFF3EB'} title={'دوربین های باز'} data={dataStatistics?.data?.open} />
-        <CardBar bgcolor={'#E0FAEC'} title={'میانگین آپلود'} data={avg + 'GB'} multi={false}/>
+        <CardBar bgcolor={'#E0FAEC'} title={'میانگین آپلود'} data={avg + ' گیگابایت'} multi={false}/>
       </Grid>
       <Grid templateColumns='repeat(3, 1fr)' gap={6} w={'100%'}>
         <GridItem colSpan={2}>

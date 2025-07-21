@@ -29,6 +29,7 @@ import VideoLiveLeftSidebar from "../common/videoLiveLeftSidebar";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import NoStream from "../common/noStream";
+import toPersianDigits from "../common/PersianNumberConverter";
 
 const VideoCard = ({
   deviceKey = '',
@@ -38,7 +39,7 @@ const VideoCard = ({
   height = "100%",
   mt = "32px",
   top = '80px',
-  name = '', src = '', details, streamType, setStreamType
+  name = '', src = '', details, streamType, setStreamType, haveQuality = true
 }) => {
 
   const navigate = useNavigate()
@@ -101,7 +102,7 @@ const VideoCard = ({
           {
 
           }
-          {((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && < ButtonGroup
+          {(((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && haveQuality) && < ButtonGroup
             dir="ltr"
             size="sm"
             isAttached
@@ -188,7 +189,7 @@ const VideoCard = ({
         hasFooter && (
           <CardFooter as={VStack} w={"100%"} alignItems={"start"}>
             <Text color={"gray.600"} fontWeight={"400"} fontSize={"14px"}>
-              {details?.time}
+              {toPersianDigits(details?.time)}
             </Text>
             <Text color={"gray.500"} fontWeight={"400"} fontSize={"12px"}>
               {details?.timestamp}_{name}

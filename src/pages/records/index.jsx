@@ -9,6 +9,7 @@ import axios from 'axios'
 import { baseUrl } from '../../lib/api'
 import { VirtuosoGrid } from 'react-virtuoso';
 import { Box, useBreakpointValue } from '@chakra-ui/react';
+import toPersianDigits from '../../components/common/PersianNumberConverter'
 
 const CARD_WIDTH = 300;
 const CARD_GAP = 16;
@@ -64,7 +65,7 @@ const Index = () => {
       <Box p={2}>
         <VideoCard
           src={item.src}
-          name={item.instanceName}
+          name={toPersianDigits(item.instanceName)}
           hasFooter={true}
           details={item}
         />

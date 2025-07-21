@@ -38,7 +38,7 @@ const VideoCard2 = ({
   height = "100%",
   mt = "32px",
   top = '80px',
-  name = '', src = '', details, streamType, setStreamType, st
+  name = '', src = '', details, streamType, setStreamType, st, haveQuality = true
 }) => {
   console.log(deviceKey)
   const navigate = useNavigate()
@@ -74,7 +74,7 @@ const VideoCard2 = ({
       w={"100%"}
       border={"1px"}
       borderColor={"gray.200"}
-      height={height}
+      height={'min-content'}
       borderRadius={"15px"}
       mt={mt}
     >
@@ -97,7 +97,7 @@ const VideoCard2 = ({
       </CardHeader>}
       <CardBody padding={0}>
         {!src ? <Box width={'100%'} height={'100%'}>
-          {((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && < ButtonGroup
+          {(((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && haveQuality) && < ButtonGroup
             dir="ltr"
             size="sm"
             isAttached

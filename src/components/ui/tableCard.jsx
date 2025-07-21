@@ -20,6 +20,7 @@ import {
 import { GoDeviceCameraVideo } from "react-icons/go";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 import { useNavigate } from 'react-router-dom';
+import toPersianDigits from '../common/PersianNumberConverter';
 
 const TableCard = ({ data }) => {
 
@@ -27,6 +28,13 @@ const TableCard = ({ data }) => {
 
   const handleViewCameraClick = () => {
     navigate('/cameras')
+  }
+
+  function localizeTimeUnits(input) {
+    return input
+      .replace(/days?/gi, 'روز')
+      .replace(/minutes?/gi, 'دقیقه')
+      .replace(/hours?/gi, 'ساعت');
   }
 
   return (
@@ -52,9 +60,9 @@ const TableCard = ({ data }) => {
           {
             data?.map((item) => (
               <Tr>
-                <Td>{item?.analytics?.[0]?.cameraname}</Td>
+                <Td>{toPersianDigits(item?.analytics?.[0]?.cameraname)}</Td>
                 <Td>millimetres (mm)</Td>
-                <Td >{item?.analytics?.[0]?.uptime}</Td>
+                <Td >{localizeTimeUnits(toPersianDigits(item?.analytics?.[0]?.uptime))}</Td>
               </Tr>
             ))
           }

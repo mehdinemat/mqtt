@@ -7,6 +7,7 @@ import useSWR from 'swr'
 import axios from 'axios'
 import { baseUrl } from '../../lib/api'
 import useSWRMutation from 'swr/mutation'
+import toPersianDigits from '../../components/common/PersianNumberConverter'
 
 const postRequest = (url, { arg }) => {
   return axios.post(baseUrl + url, arg, {
@@ -103,7 +104,7 @@ const Index = () => {
                     color={timeSelected == val?.timestamp ? 'white' : 'teal'}
                     mx={'10px'}
                   >
-                    {convertTimestampToTime(val?.timestamp)}
+                    {toPersianDigits(convertTimestampToTime(val?.timestamp))}
                   </Button>
                 )))) : <Center><Spinner /></Center>}
               </VStack> : <Text fontWeight={'bold'}>موردی یافت نشد!</Text>}

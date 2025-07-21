@@ -83,7 +83,6 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
           </Tr>
         </Thead>
         <Tbody>
-          {console.log(filteredData)}
           {
             filteredData?.map((item) => (
               <Tr>

@@ -8,6 +8,7 @@ import useSWR from 'swr'
 import { baseUrl } from '../../lib/api'
 import axios from 'axios'
 import { MqttProvider } from '../../contexts/mqtt'
+import toPersianDigits from '../../components/common/PersianNumberConverter'
 
 
 
@@ -38,7 +39,7 @@ const Index = () => {
         {
           filteredData && filteredData?.map((item) => (
             item?.analytics?.map((key) => (
-              streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> : <VideoCard2 deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} />
+              streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> : <VideoCard2 deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} />
             ))
           ))
         }

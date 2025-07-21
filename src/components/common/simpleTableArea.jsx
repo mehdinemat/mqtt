@@ -48,7 +48,7 @@ const SimpleTableArea = ({ header, data }) => {
   return (
     <TableContainer>
       <HStack w={'100%'} justifyContent={'end'}>
-        <Button bgColor='blue.500' rightIcon={<IoAdd />} >اضافه کردن منطقه</Button>
+        <Button bgColor='blue.500' rightIcon={<IoAdd />} onClick={handleEditCamera}>اضافه کردن منطقه</Button>
       </HStack>
       <Table variant="simple" mt={'24px'}>
         <Thead bg="gray.50"> {/* Gray header */}

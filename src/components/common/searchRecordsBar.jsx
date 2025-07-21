@@ -7,6 +7,7 @@ import { IoAppsOutline } from "react-icons/io5";
 import { IoKeypadOutline } from "react-icons/io5";
 import JalaliDatePicker from '../common/JalaliDatePicker'
 import useSWR from 'swr';
+import toPersianDigits from './PersianNumberConverter';
 
 const SearchRecordsBar = ({ filters, setFilters, setSearch, date, setDate }) => {
 
@@ -17,16 +18,16 @@ const SearchRecordsBar = ({ filters, setFilters, setSearch, date, setDate }) => 
   return (
     <HStack w={'100%'} justifyContent={'space-between'}>
       <HStack w={'100%'}>
-        <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
+        {/* <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
           <option>منطقه 1</option>
           <option>منطقه 2</option>
           <option>منطقه 3</option>
           <option>منطقه 4</option>
-        </Select>
+        </Select> */}
         <Select dir='ltr' w={'111px'} borderRadius={'8px'} onChange={e => setFilters({ camera_selected: e.target.value })} value={filters?.camera_selected}>
           {
             dataDevice?.map((it) => (
-              <option value={it?.analytics?.[0]?.key}>{it?.analytics?.[0]?.cameraname}</option>
+              <option value={it?.analytics?.[0]?.key}>{toPersianDigits(it?.analytics?.[0]?.cameraname)}</option>
             ))
           }
         </Select>

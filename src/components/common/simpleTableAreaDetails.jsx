@@ -133,7 +133,7 @@ export default function simpleTableAreaDetails({ header, tableList, data, mutate
                       <PopoverArrow />
                       <PopoverBody>
 
-                        <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'hd', key: '' }} st={streamType} src={false} />
+                        <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'sd', key: '' }} st={streamType} src={false} haveQuality={false}/>
                       </PopoverBody>
                     </PopoverContent>
                   </Popover>

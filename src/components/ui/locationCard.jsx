@@ -15,7 +15,7 @@ const LocationCard = ({ data }) => {
           <HStack>
             <HStack>
               <BsPin fontSize={'20px'} />
-              <Text textStyle={'titleText'} fontSize={'18px'} lineHeight={'38px'}>منطقه پونه</Text>
+              <Text textStyle={'titleText'} fontSize={'18px'} lineHeight={'38px'}>{data?.address?.region}</Text>
             </HStack>
             <HStack>
               <Box

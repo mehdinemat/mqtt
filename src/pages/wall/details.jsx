@@ -18,9 +18,6 @@ const requestPost = (url, { arg }) => {
   return axios.post(baseUrl + url, arg)
 }
 
-
-
-
 const Details = () => {
 
   const toast = useToast()
@@ -79,7 +76,7 @@ const Details = () => {
         {
           // streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={key?.cameraname} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> :
           dataEncrypt?.data && dataEncrypt?.data?.data?.cameras?.map((item) => (
-            <VideoCard2 deviceKey={item?.key} name={''} col={filters?.group_filter} setStreamType={setStreamType} streamType={{ type: 'hd', key: item?.key }} st={streamType} hasHeader={false} />
+            <VideoCard2 deviceKey={item?.key} name={''} col={filters?.group_filter} setStreamType={setStreamType} streamType={{ type: 'hd', key: item?.key }} st={streamType} hasHeader={false} hasFooter={false} haveQuality={false}/>
           ))
         }
       </Grid> : <Center as={VStack} height={'100vh'}>
