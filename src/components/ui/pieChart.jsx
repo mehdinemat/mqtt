@@ -6,7 +6,7 @@ import { GrStorage } from "react-icons/gr";
 
 const PieChart = () => {
   return (
-    <Card variant={'outline'} w={'100%'} height={'389px'} borderRadius={'15px'}>
+    <Card variant={'outline'} w={'100%'} height={'340px'} borderRadius={'15px'}>
       <CardHeader as={HStack} justifyContent={'space-between'}>
         <HStack>
           <GrStorage fontSize={'20px'} />

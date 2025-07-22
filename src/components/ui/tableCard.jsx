@@ -16,6 +16,7 @@ import {
   Text,
   Divider,
   IconButton,
+  CardBody,
 } from '@chakra-ui/react'
 import { GoDeviceCameraVideo } from "react-icons/go";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
@@ -48,26 +49,32 @@ const TableCard = ({ data }) => {
       </CardHeader>
       <Divider />
 
-      <Table variant='simple'>
-        <Thead>
-          <Tr>
-            <Th>درایو</Th>
-            <Th>آخرین زمان آنلاین</Th>
-            <Th >مدت زمان فعال بودن</Th>
-          </Tr>
-        </Thead>
-        <Tbody>
-          {
-            data?.map((item) => (
-              <Tr>
-                <Td>{toPersianDigits(item?.analytics?.[0]?.cameraname)}</Td>
-                <Td>millimetres (mm)</Td>
-                <Td >{localizeTimeUnits(toPersianDigits(item?.analytics?.[0]?.uptime))}</Td>
-              </Tr>
-            ))
-          }
-        </Tbody>
-      </Table>
+      <CardBody>
+        <Table variant="unstyled">
+          <Thead mb={'20px'} borderBottom={'none'}>
+            <Tr bg="#F7F7F7" borderRadius={'8px'}>
+              <Th color="gray.700"
+                borderTopRightRadius="8px"
+                borderBottomRightRadius="8px" fontSize={'14px'}>نام</Th>
+              <Th fontSize={'14px'}>آخرین فعالیت</Th>
+              <Th color="gray.700"
+                borderTopLeftRadius="8px"
+                borderBottomLeftRadius="8px" fontSize={'14px'}>وضعیت</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
+            {
+              data?.map((item) => (
+                <Tr>
+                  <Td ><Text fontSize={'14px'} >{toPersianDigits(item?.analytics?.[0]?.cameraname)}</Text></Td>
+                  <Td color={'gray.600'}>millimetres (mm)</Td>
+                  <Td >{localizeTimeUnits(toPersianDigits(item?.analytics?.[0]?.uptime))}</Td>
+                </Tr>
+              ))
+            }
+          </Tbody>
+        </Table>
+      </CardBody>
     </TableContainer>
   )
 }

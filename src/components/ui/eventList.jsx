@@ -10,7 +10,7 @@ const EventList = ({ title, subtitle, date }) => {
       justify="space-between"
       borderBottom={'1px'}
       borderBottomColor={'gray.200'}
-      py={4}
+      pb={4}
       mb={3}
       bg="white"
     >

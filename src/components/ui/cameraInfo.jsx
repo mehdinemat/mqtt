@@ -1,4 +1,4 @@
-import { Badge, Box, Card, CardBody, CardHeader, HStack, Text, VStack } from '@chakra-ui/react'
+import { Badge, Box, Card, CardBody, CardHeader, Divider, HStack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import { HiOutlineBellAlert } from 'react-icons/hi2';
 import { IoCamera } from 'react-icons/io5';
@@ -8,15 +8,16 @@ import { CiLocationOn } from "react-icons/ci";
 
 const CameraInfo = ({ data }) => {
   return (
-    <Card height={'100%'} variant={'outline'} borderRadius={'15px'}>
-      <CardHeader as={HStack} w={'100%'} justifyContent={'space-between'} padding={'16px'}>
+    <Card height={'100%'} variant={'outline'} borderRadius={'15px'} >
+      <CardHeader as={HStack} w={'100%'} justifyContent={'space-between'} padding={'16px'} pb={0} pt={'5px'} >
         <HStack alignItems={'center'} justifyContent={'center'}>
-          <HiOutlineBellAlert fontSize={'20px'} />
-          <Text textStyle={'titleText'} fontSize={'12px'} lineHeight={'38px'}>رویدادهای اخیر</Text>
+          <BsCameraVideo fontSize={'20px'} />
+          <Text textStyle={'titleText'} fontSize={'12px'} lineHeight={'38px'}>مشخصات دوربین</Text>
         </HStack>
         <MdOutlineKeyboardArrowLeft fontSize={'20px'} />
       </CardHeader>
-      <CardBody as={VStack}>
+      <Divider my={'8px'}/>
+      <CardBody as={VStack} pt={0}>
         <VStack w={'100%'} alignItems={'start'} >
           <Text fontWeight={'400'} fontSize={'9px'} color={'gray.600'}>نام دوربین</Text>
           <HStack>

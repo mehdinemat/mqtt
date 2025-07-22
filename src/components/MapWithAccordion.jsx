@@ -31,7 +31,7 @@ const locations = [
 const MapWithAccordion = ({ data }) => {
   console.log(data?.address?.geometry?.location?.lat)
   return (
-    <Box height="280px" width="100%" borderRadius={'15px'} overflow={'hidden'}>
+    <Box height="250px" width="100%" borderRadius={'15px'} overflow={'hidden'}>
       <MapContainer center={[data?.address?.geometry?.location?.lat, data?.address?.geometry?.location?.lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
         <TileLayer
           attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'

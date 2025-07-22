@@ -9,7 +9,7 @@ import CameraInfo from '../ui/cameraInfo'
 const LocationCard = ({ data }) => {
   console.log(data)
   return (
-    <Card variant={'outline'} height={'389px'} borderRadius={'15px'}>
+    <Card variant={'outline'} height={'340px'} borderRadius={'15px'}>
       <CardHeader>
         <HStack w={'100%'} justifyContent={'space-between'}>
           <HStack>
@@ -29,7 +29,7 @@ const LocationCard = ({ data }) => {
                 height={'8px'}
                 width={'8px'}
               />
-              <Text fontSize={'10px'}>فعال: ۴</Text>
+              <Text fontSize={'10px'} fontWeight={'500'}>فعال: ۴</Text>
               <Box
                 boxSize="40px"
                 bg="red.400"
@@ -66,7 +66,7 @@ const LocationCard = ({ data }) => {
           </HStack>
         </HStack>
       </CardHeader>
-      <CardBody>
+      <CardBody pt={0}>
         <Grid templateColumns='repeat(3, 1fr)' gap={6}>
           <GridItem w='100%' colSpan={2}>
             {data?.address?.geometry?.location?.lat && <MapWithAccordion data={data} />}
