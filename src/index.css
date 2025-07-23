@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Estedad';
-  src: url('/fonts/estedad.woff2') format('woff2');
-  font-weight: normal;
+  src: url('/fonts/Estedad[KSHD,wght].ttf') format('truetype');
+  fontWeight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -34,7 +34,8 @@ body {
 .rmdp-wrapper {
   border-radius: 10px !important;
 }
-.rmdp-header div{
+
+.rmdp-header div {
   background-color: #F7F7F7 !important;
   padding: 3px !important;
 }
