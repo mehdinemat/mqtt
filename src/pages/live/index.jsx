@@ -15,7 +15,7 @@ import toPersianDigits from '../../components/common/PersianNumberConverter'
 const Index = () => {
 
   const [search, setSearch] = useState('')
-  const [streamType, setStreamType] = useState([{ type: 'hd', key: '' }])
+  const [streamType, setStreamType] = useState([{ type: 'sd', key: '' }])
 
 
   const { data, isLoading } = useSWR(`devices`)
@@ -39,7 +39,7 @@ const Index = () => {
         {
           filteredData && filteredData?.map((item) => (
             item?.analytics?.map((key) => (
-              streamType?.find((val) => (val?.key == key?.key))?.type == 'sd' ? <VideoCard deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))} st={streamType} /> : <VideoCard2 deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} />
+              streamType?.find((val) => (val?.key == key?.key))?.type == 'hd' ?  <VideoCard2 deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key)) || { type: 'hd', key: key?.key }} st={streamType} /> :<VideoCard deviceKey={key?.key} name={toPersianDigits(key?.cameraname)} col={filters?.group_filter} setStreamType={setStreamType} streamType={streamType?.find((val) => (val?.key == key?.key))|| { type: 'sd', key: key?.key }} st={streamType} />
             ))
           ))
         }

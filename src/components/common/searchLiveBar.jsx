@@ -17,15 +17,15 @@ const SeachLiveBar = ({ filters, setFilters, setSearch }) => {
           />
           <Input type="text" placeholder="جستجو دوربین" textIndent={'20px'} borderRadius={'8px'} onChange={e => setSearch(e.target.value)} />
         </InputGroup>
-        <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
+        {/* <Select dir='ltr' w={'111px'} borderRadius={'8px'}>
           <option>منطقه 1</option>
           <option>منطقه 2</option>
           <option>منطقه 3</option>
           <option>منطقه 4</option>
-        </Select>
+        </Select> */}
       </HStack>
       <HStack>
-        <IconButton icon={<BsApp />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '1' })} />
+        <IconButton icon={<BsApp />} bgColor={'white'} color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '1' })} />
         <IconButton icon={<IoGridOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '2' })} />
         <IconButton icon={<IoAppsOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '3' })} />
         <IconButton icon={<IoKeypadOutline />} bgColor='white' color={'gray.600'} borderColor={'gray.200'} fontSize={'20px'} onClick={e => setFilters({ group_filter: '4' })} />

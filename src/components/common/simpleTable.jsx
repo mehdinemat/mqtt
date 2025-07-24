@@ -1,4 +1,4 @@
-import { Table, Thead, Tbody, Tr, Th, Td, TableContainer, HStack, Tooltip, Spinner, useDisclosure, IconButton } from "@chakra-ui/react";
+import { Table, Thead, Tbody, Tr, Th, Td, TableContainer, HStack, Tooltip, Spinner, useDisclosure, IconButton, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, Button, Text } from "@chakra-ui/react";
 import SearchWallBar from './searchWallbar'
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { IoEyeOutline } from "react-icons/io5";
@@ -6,16 +6,14 @@ import { PiTrashSimpleLight } from "react-icons/pi";
 import { FiEdit2 } from "react-icons/fi";
 import useSWRMutation from "swr/mutation";
 import axios from "axios";
-import { baseUrl } from "../../lib/api";
+import api, { baseUrl } from "../../lib/api";
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
-  return axios.delete(baseUrl + url + id, {
-    headers: { Authorization: localStorage.getItem('token') }
-  })
+  return api.delete(baseUrl + url + id)
 }
 
 export default function SimpleTable({ header, tableList, data, mutate }) {
@@ -23,8 +21,10 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
   const navigate = useNavigate()
 
   const [search, setSearch] = useState('')
+  const [selectedItem, setSelectedItem] = useState('')
 
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isOpenDelete, onOpen: onOpenDelete, onClose: onCloseDelete } = useDisclosure()
 
   const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit, reset } = useForm({
     defaultValues: {
@@ -42,11 +42,14 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
   const { trigger: triggerDeleteWall, isMutating: isMutatingDelete } = useSWRMutation(`videowalls/`, deleteRequest, {
     onSuccess: () => {
       mutate()
+      onCloseDelete()
     }
   })
 
-  const handleDeleteWall = (id) => {
-    triggerDeleteWall({ id: id })
+  const handleDeleteWall = (item) => {
+    setSelectedItem(item)
+    onOpenDelete()
+    // triggerDeleteWall({ id: id })
   }
 
   const handleEditWall = (item) => {
@@ -68,6 +71,10 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
 
   const handleClickViewVideo = (key) => {
     window.open(`/wall/${key}`, '_blank')
+  }
+
+  const handleDeleteItem = () => {
+    triggerDeleteWall({ id: selectedItem?.id })
   }
 
 
@@ -98,7 +105,7 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
                   <Tooltip label='حذف'>
                     {isMutatingDelete
                       ? <Spinner />
-                      : <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item?.id)} />} variant={'ghost'} colorScheme="gray" />
+                      : <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item)} />} variant={'ghost'} colorScheme="gray" />
                     }
                   </Tooltip>
                   <Tooltip label="ویرایش" >
@@ -111,6 +118,25 @@ export default function SimpleTable({ header, tableList, data, mutate }) {
           }
         </Tbody>
       </Table>
+
+      <Modal isOpen={isOpenDelete} onClose={onCloseDelete}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>حذف</ModalHeader>
+          {/* <ModalCloseButton /> */}
+          <ModalBody>
+            <Text fontWeight={'600'}>آیا از حذف {selectedItem?.name} مطمئن هستید؟</Text>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button variant='ghost' onClick={onCloseDelete}>لغو</Button>
+            <Button colorScheme='red' mr={3} onClick={e => handleDeleteItem()} isLoading={isMutatingDelete} >
+              حذف
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
     </TableContainer>
   );
 }

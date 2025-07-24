@@ -5,9 +5,17 @@ import { IoCheckmarkDone } from 'react-icons/io5';
 import { IoMdOptions } from "react-icons/io";
 import MapWithAccordion from '../../components/MapWithAccordion'
 import CameraInfo from '../ui/cameraInfo'
+import { useNavigate } from 'react-router-dom';
 
 const LocationCard = ({ data }) => {
-  console.log(data)
+
+  const navigate = useNavigate()
+
+  const handleClickArea = ()=>{
+    navigate('/area')
+  }
+  
+  
   return (
     <Card variant={'outline'} height={'340px'} borderRadius={'15px'}>
       <CardHeader>
@@ -57,12 +65,12 @@ const LocationCard = ({ data }) => {
             </HStack>
           </HStack>
           <HStack>
-            <Select dir='ltr' _focusVisible={{borderColor:'none'}}>
+            {/* <Select dir='ltr' _focusVisible={{borderColor:'none'}}>
               <option>گزینه 1</option>
               <option>گزینه 2</option>
               <option>گزینه 2</option>
-            </Select>
-            <IconButton icon={<IoMdOptions />} colorScheme='gray' _hover={{borderColor:'none'}} _focus={{outline:'none'}}/>
+            </Select> */}
+            <IconButton icon={<IoMdOptions />} colorScheme='gray' _hover={{ borderColor: 'none' }} _focus={{ outline: 'none' }} onClick={e => handleClickArea()} />
           </HStack>
         </HStack>
       </CardHeader>

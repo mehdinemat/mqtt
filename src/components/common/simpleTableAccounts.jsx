@@ -78,7 +78,6 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
   }
 
   const onSubmitWall = (e) => {
-    console.log('test')
     triggerDevice(e)
   }
   const handleGroupDetails = () => {
@@ -106,12 +105,15 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
                   <Td>{item?.firstname} {item?.lastname}</Td>
                   <Td>{item?.groups || 0}</Td>
                   <Td>{item?.isActive ? <IoIosCheckmarkCircle color='green' fontSize={'20px'} /> : <IoIosCheckmarkCircle color='red' fontSize={'20px'} />}</Td>
-                  <Td><HStack>
-                    <Tooltip label='حذف'>
-                      {isMutatingDelete ? <Spinner /> : <PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item?.id)} />}
-                    </Tooltip>
+                  <Td><HStack gap={0}>
                     <Tooltip label="ویرایش">
-                      <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditWall(item)} />
+                      <IconButton icon={<FiEdit2 fontSize={'15px'} />} onClick={e => handleEditWall(item)} variant={'ghost'} colorScheme="gray" />
+
+                    </Tooltip>
+                    <Tooltip label='حذف'>
+                      {isMutatingDelete ? <Spinner /> : <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} />} onClick={e => handleDeleteWall(item?.id)} variant={'ghost'} colorScheme="gray" />
+
+                      }
                     </Tooltip>
                     <Tooltip label='نمایش'>
                       <IconButton icon={<IoIosArrowBack />} colorScheme='gray' variant={'ghost'} onClick={e => handleGroupDetails()} />
@@ -129,12 +131,12 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
                   <Td>{item?.devices || 0}</Td>
                   <Td>{item?.isActive ? <IoIosCheckmarkCircle color='green' fontSize={'20px'} /> : <IoIosCheckmarkCircle color='red' fontSize={'20px'} />
                   }</Td>
-                  <Td><HStack>
+                  <Td><HStack gap={0}>
                     <Tooltip label='حذف'>
-                      {isMutatingDelete ? <Spinner /> : <PiTrashSimpleLight fontSize={'15px'} cursor={'pointer'} onClick={e => handleDeleteWall(item?.id)} />}
+                      {isMutatingDelete ? <Spinner /> : <IconButton icon={<PiTrashSimpleLight fontSize={'15px'} />} onClick={e => handleDeleteWall(item?.id)} variant={'ghost'} colorScheme="gray" />}
                     </Tooltip>
                     <Tooltip label="ویرایش">
-                      <FiEdit2 fontSize={'15px'} cursor={'pointer'} onClick={e => handleEditWall(item)} />
+                      <IconButton icon={<FiEdit2 fontSize={'15px'} />} onClick={e => handleEditWall(item)} variant={'ghost'} colorScheme="gray" />
                     </Tooltip>
                     <Tooltip label='نمایش'>
                       <IconButton icon={<IoIosArrowBack />} colorScheme='gray' variant={'ghost'} onClick={e => handleGroupDetails()} />
@@ -272,6 +274,6 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
         </ModalContent>
       </Modal>
     
-    </TableContainer>
+</TableContainer>
   );            
 }

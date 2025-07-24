@@ -28,9 +28,9 @@ const header = [
 const Index = () => {
 
 
-  const { data: dataWall, isLoading: isLoadingWall, mutate: mutateWall } = useSWR(`user/accounts`)
+  const { data: dataGroups, isLoading: isLoadingWall, mutate: mutateWall } = useSWR(`user/groups`)
 
-  
+
 
 
   return (
@@ -66,9 +66,9 @@ const Index = () => {
 
         <TabPanels>
           <TabPanel as={VStack} gap={6} w={'100%'}>
-            <SimpleTableAccount header={header} data={dataWall} mutate={mutateWall} group={true} />
+            <SimpleTableAccount header={header} data={dataGroups} mutate={mutateWall} group={true} />
 
-        </TabPanel>
+          </TabPanel>
           {/* <TabPanel>
             <Grid templateColumns="repeat(1, 1fr)" gap={6}>
               <GridItem>

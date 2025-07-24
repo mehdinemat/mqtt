@@ -86,7 +86,7 @@ const VideoCard2 = ({
             <HStack>
               <Box h={"5px"} w={"5px"} borderRadius={"50px"} bgColor={"red"} />
               <Text fontSize={"14px"} color={"gray.900"}>
-                زنده_SD
+                {streamType?.type == 'sd' ? 'SD_زنده' : 'HD_زنده'}
               </Text>
             </HStack>
           </Badge>}
