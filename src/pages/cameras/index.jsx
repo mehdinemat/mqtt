@@ -63,19 +63,19 @@ const Index = () => {
                   <Td>
                     <Popover trigger="hover">
                       <PopoverTrigger>
-                        <IconButton icon={<LuEye fontSize={'15px'} cursor={'pointer'} />} colorScheme="gray" variant={'ghost'} />
+                        <IconButton icon={<LuEye fontSize={'15px'} cursor={'pointer'} />} colorScheme="gray" variant={'ghost'} _focus={{ outline: 'none' }} />
                       </PopoverTrigger>
                       <PopoverContent>
                         <PopoverArrow />
                         <PopoverBody>
 
-                          <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'sd', key: '' }} st={streamType} src={false} haveQuality={false}/>
+                          <VideoCard deviceKey={item?.key} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" setStreamType={setStreamType} streamType={{ type: 'sd', key: '' }} st={streamType} src={false} haveQuality={false} loading={true} />
                         </PopoverBody>
                       </PopoverContent>
                     </Popover>
                     {/* {!item?.active ? <IconButton icon={<LuEye fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' /> : <IconButton icon={<LuEyeClosed fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' />} */}
-                    <IconButton icon={<PiTrashSimpleThin fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' />
-                    <IconButton icon={<MdOutlineKeyboardArrowLeft fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' onClick={e => handleCameraDetails(item)} />
+                    <IconButton icon={<PiTrashSimpleThin fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' _focus={{ outline: 'none' }} />
+                    <IconButton icon={<MdOutlineKeyboardArrowLeft fontSize={'20px'} />} variant={'ghost'} colorScheme='gray' onClick={e => handleCameraDetails(item)} _focus={{ outline: 'none' }} />
                   </Td>
                 </Tr>
               ))

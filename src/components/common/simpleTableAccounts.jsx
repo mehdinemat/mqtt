@@ -6,7 +6,7 @@ import { PiTrashSimpleLight } from "react-icons/pi";
 import { FiEdit2 } from "react-icons/fi";
 import useSWRMutation from "swr/mutation";
 import axios from "axios";
-import { baseUrl } from "../../lib/api";
+import api, { baseUrl } from "../../lib/api";
 import { Controller, useForm } from "react-hook-form";
 import MultiSelectComboBox from "./MultiSelectCombobox";
 import useSWR from "swr";
@@ -14,15 +14,11 @@ import { useNavigate } from "react-router-dom";
 
 
 const deleteRequest = (url, { arg: { id, ...data } }) => {
-  return axios.delete(baseUrl + url + id, {
-    headers: { Authorization: localStorage.getItem('token') }
-  })
+  return api.delete(baseUrl + url + id)
 }
 
 const postRequest = (url, { arg }) => {
-  return axios.post(baseUrl + url, arg, {
-    headers: { Authorization: localStorage.getItem('token') }
-  })
+  return api.post(baseUrl + url, arg)
 }
 
 const options = [
@@ -50,12 +46,12 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
     }
   })
 
-  const { trigger: triggerDeleteWall, isMutating: isMutatingDelete } = useSWRMutation(`videowalls/`, deleteRequest, {
+  const { trigger: triggerDeleteWall, isMutating: isMutatingDelete } = useSWRMutation(`groups/`, deleteRequest, {
     onSuccess: () => {
       mutate()
     }
   })
-  const { trigger: triggerDevice, isMutating: isMutatingDevice } = useSWRMutation(`videowalls`, postRequest, {
+  const { trigger: triggerDevice, isMutating: isMutatingDevice } = useSWRMutation(`groups`, postRequest, {
     onSuccess: () => {
       toast({
         title: 'موفقیت.',

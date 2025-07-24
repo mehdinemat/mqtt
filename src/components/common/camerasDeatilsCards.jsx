@@ -1,6 +1,9 @@
 import { Badge, Box, Card, CardBody, CardHeader, Divider, HStack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 
+
+
+
 const CamerasDetailsCards = ({ data }) => {
   return (
     <Box as={Card} variant={'outline'} w={'100%'} borderRadius={'15px'} border={'1px'} borderColor={'gray.200'} minHeight={'100px'} mt={'32px'}>

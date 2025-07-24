@@ -246,10 +246,10 @@ const App = () => {
                     title={"جزئیات دوربین"}
                     header={
                       <HStack w={"100%"} justifyContent={"end"}>
-                        <Button colorScheme="blue" onClick={onOpenEditCamera}>
+                        <Button colorScheme="blue" onClick={onOpenEditCamera} _focus={{outline:'none'}}>
                           ادیت کردن دوربین
                         </Button>
-                        <Button variant={"outline"}>دوربین بی صدا</Button>
+                        <Button variant={"outline"} _focus={{outline:'none'}}>دوربین بی صدا</Button>
                       </HStack>
                     }
                     isOpenEditCamera={isOpenEditCamera}

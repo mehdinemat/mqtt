@@ -1,15 +1,61 @@
-import { extendTheme } from '@chakra-ui/react'
-import Avatar from './components/Avatar'
-import Button from './components/Button'
-import textStyles from './foundations/textStyles'
+import { extendTheme } from '@chakra-ui/react';
+import textStyles from './foundations/textStyles';
+
 const theme = extendTheme({
   fonts: {
     heading: `'Estedad', sans-serif`,
     body: `'Estedad', sans-serif`,
   },
   components: {
-    Button,
-    Avatar,
+    Button: {
+      baseStyle: {
+        outline: "none",
+        _focus: {
+          outline: "none",
+          boxShadow: "none",
+        },
+        _hover: {
+          border: "none",
+        },
+      },
+      defaultProps: {
+        size: "md",
+        variant: "solid",
+        colorScheme: "blue",
+        color: "white",
+      },
+    },
+    IconButton: {
+      baseStyle: {
+        outline: "none",
+        _focus: {
+          outline: "none",
+          boxShadow: "none",
+        },
+      },
+      variants: {
+        solid: {
+          _hover: {
+            border: "none",       // ✅ this will now work
+            borderColor: "none",  // optional
+            boxShadow: "none",    // optional
+          },
+        },
+      },
+      defaultProps: {
+        variant: "solid",         // ensure this is used
+      },
+    },
+    Input: {
+      defaultProps: {
+        colorScheme: "gray", // ✅ add this
+      },
+    },
+    Select: {
+      defaultProps: {
+        colorScheme: "gray", // ✅ add this
+      },
+    },
   },
   colors: {
     brand: {
@@ -18,6 +64,6 @@ const theme = extendTheme({
     },
   },
   textStyles,
-})
+});
 
-export default theme
+export default theme;

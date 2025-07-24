@@ -109,10 +109,10 @@ const MainLayout = ({
           </ModalBody>
 
           <ModalFooter>
-            <Button variant="outline" onClick={onCloseEditCamera}>
+            <Button variant="outline" onClick={onCloseEditCamera} _focus={{ outline: 'none' }}>
               لغو تغییرات
             </Button>
-            <Button colorScheme="blue" mr={3} >اعمال تغییرات</Button>
+            <Button colorScheme="blue" mr={3} _focus={{ outline: 'none' }} >اعمال تغییرات</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

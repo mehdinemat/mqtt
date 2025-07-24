@@ -57,12 +57,12 @@ const LocationCard = ({ data }) => {
             </HStack>
           </HStack>
           <HStack>
-            <Select dir='ltr'>
+            <Select dir='ltr' _focusVisible={{borderColor:'none'}}>
               <option>گزینه 1</option>
               <option>گزینه 2</option>
               <option>گزینه 2</option>
             </Select>
-            <IconButton icon={<IoMdOptions />} colorScheme='gray' />
+            <IconButton icon={<IoMdOptions />} colorScheme='gray' _hover={{borderColor:'none'}} _focus={{outline:'none'}}/>
           </HStack>
         </HStack>
       </CardHeader>

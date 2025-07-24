@@ -1,5 +1,5 @@
 import { Button, FormControl, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Spinner, Tab, Table, TableContainer, TabList, TabPanel, TabPanels, Tabs, Tbody, Td, Text, Th, Thead, Tooltip, Tr, useDisclosure, VStack } from '@chakra-ui/react'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { FiEdit2 } from 'react-icons/fi'
 import { IoIosArrowBack, IoIosCheckmarkCircle } from 'react-icons/io'
 import { IoAdd, IoEyeOutline } from 'react-icons/io5'
@@ -24,26 +24,24 @@ const SimpleTableArea = ({ header, data }) => {
 
   const { data: dataDevice, isLoading: isLsoadingDevice } = useSWR(`devices`)
 
-  const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit } = useForm({
-    defaultValues: {
-      isActive: 0,
-      header: 0,
-      domain: "",
-      groups: [],
-      io: 0,
-      liveview: 0,
-      ptz: 0,
-      sites: []
-    }
-  })
+
+  const { register: registerWall, setValue: setValueWall, getValues: getValuesWall, control, handleSubmit } = useForm()
 
   const handleEditCamera = () => {
+    console.log(data?.[0]?.devices)
+    setValueWall('name', data?.[0]?.name)
+    setValueWall('description', data?.[0]?.description)
+    setValueWall('address', data?.[0]?.address?.description)
     onOpen()
   }
 
   const handleClickCamera = (id) => {
     navigate(`/area/${id}`)
   }
+
+  useEffect(() => {
+    console.log(dataDevice?.filter((item) => (data?.[0]?.devices?.includes(item?.key)))?.[0]?.analytics?.[0]?.cameraname, dataDevice)
+  }, [dataDevice])
 
   return (
     <TableContainer>
@@ -115,19 +113,19 @@ const SimpleTableArea = ({ header, data }) => {
                           <Text fontSize={"12px"} color={"gray.600"}>
                             نام
                           </Text>
-                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} />
+                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} {...registerWall('name')} />
                         </FormControl>
                         <FormControl mt={'8px'}>
                           <Text fontSize={"12px"} color={"gray.600"}>
                             توضیحات
                           </Text>
-                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} />
+                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} {...registerWall('description')} />
                         </FormControl>
                         <FormControl mt={'8px'}>
                           <Text fontSize={"12px"} color={"gray.600"}>
                             آدرس
                           </Text>
-                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} />
+                          <Input placeholder="" _placeholder={{ fontSize: "xs" }} mt={'7px'} {...registerWall('address')} />
                         </FormControl>
                         <FormControl mt={'8px'}>
                           <Text fontSize={"12px"} color={"gray.600"}>
@@ -154,10 +152,11 @@ const SimpleTableArea = ({ header, data }) => {
                             <Text fontSize={'14px'}>دسترسی دوربین</Text>
                           </HStack>
                           <HStack>
-                            <Button variant={'outline'} colorScheme='gray' size={'sm'}>منطقه 1</Button>
-                            <Button variant={'outline'} colorScheme='gray' size={'sm'}>منطقه 1</Button>
-                            <Button variant={'outline'} colorScheme='gray' size={'sm'}>منطقه 1</Button>
-                            <Button variant={'outline'} colorScheme='gray' size={'sm'}>منطقه 1</Button>
+                            {
+                              dataDevice?.filter((item) => (data?.[0]?.devices?.includes(item?.key)))?.map((cam) => (
+                                <Button variant={'outline'} colorScheme='gray' size={'sm'}>{cam?.analytics?.[0]?.cameraname}</Button>
+                              ))
+                            }
                           </HStack>
                         </VStack>
                       </VStack>

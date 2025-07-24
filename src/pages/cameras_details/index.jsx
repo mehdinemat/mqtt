@@ -32,6 +32,10 @@ import OnvifDetails from "../../components/common/onvifDetails";
 import CameraSpecific from "../../components/common/cameraSpecific";
 import { useParams } from "react-router-dom";
 import useSWR from "swr";
+
+
+
+
 const Index = () => {
 
   const { id } = useParams()
@@ -48,6 +52,7 @@ const Index = () => {
           borderRadius={"10px"}
         >
           <Tab
+            _focus={{ outline: 'none' }}
             _selected={{
               bg: "white",
               color: "gray.900",
@@ -58,6 +63,7 @@ const Index = () => {
             جزئیات
           </Tab>
           <Tab
+            _focus={{ outline: 'none' }}
             _selected={{
               bg: "white",
               color: "gray.900",
@@ -68,6 +74,7 @@ const Index = () => {
             مجوزها
           </Tab>
           <Tab
+            _focus={{ outline: 'none' }}
             _selected={{
               bg: "white",
               color: "gray.900",
@@ -78,6 +85,7 @@ const Index = () => {
             مدیریت
           </Tab>
           <Tab
+            _focus={{ outline: 'none' }}
             _selected={{
               bg: "white",
               color: "gray.900",
@@ -93,7 +101,7 @@ const Index = () => {
           <TabPanel>
             <Grid templateColumns="repeat(2, 1fr)" gap={6}>
               <GridItem as={VStack}>
-                <VideoCard height="300px" deviceKey={id} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" src={false} streamType={{ type: 'hd', key: '' }} />
+                <VideoCard height="300px" deviceKey={id} name={'key?.cameraname'} col={'filters?.group_filter'} hasHeader={false} top="20px" src={false} streamType={{ type: 'hd', key: '' }} haveQuality={false} />
                 {/* <NoStream height="200px" mt="220px" /> */}
                 <OnvifDetails />
                 <CameraSpecific data={data} />

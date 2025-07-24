@@ -45,7 +45,7 @@ const TableCard = ({ data }) => {
           <GoDeviceCameraVideo fontSize={'20px'} />
           <Text textStyle={'titleText'} fontSize={'18px'} lineHeight={'38px'}>دوربین ها</Text>
         </HStack>
-        <IconButton icon={<MdOutlineKeyboardArrowLeft />} fontSize={'20px'} onClick={e => handleViewCameraClick()} colorScheme='gray' variant={'ghost'} />
+        <IconButton icon={<MdOutlineKeyboardArrowLeft />} fontSize={'20px'} onClick={e => handleViewCameraClick()} colorScheme='gray' variant={'ghost'} _focus={{outline:'none'}}/>
       </CardHeader>
       <Divider />
 

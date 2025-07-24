@@ -7,6 +7,7 @@ import {
   CardBody,
   CardFooter,
   CardHeader,
+  Center,
   Grid,
   GridItem,
   HStack,
@@ -17,6 +18,7 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
+  Spinner,
   Text,
   useDisclosure,
   VStack,
@@ -39,7 +41,7 @@ const VideoCard = ({
   height = "100%",
   mt = "32px",
   top = '80px',
-  name = '', src = '', details, streamType, setStreamType, haveQuality = true
+  name = '', src = '', details, streamType, setStreamType, haveQuality = true, loading = false
 }) => {
 
   const navigate = useNavigate()
@@ -94,7 +96,7 @@ const VideoCard = ({
           </Badge>}
         </HStack>
         <HStack>
-          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} variant={'ghost'} />
+          <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} variant={'ghost'} _focus={{ outline: 'none' }} />
         </HStack>
       </CardHeader>}
       <CardBody padding={0}>
@@ -126,7 +128,7 @@ const VideoCard = ({
                   return [...prev, { type: 'sd', key: deviceKey }];
                 }
               });
-            }}>SD</Button>
+            }} _focus={{ outline: 'none' }}>SD</Button>
             <Button bgColor={streamType?.type == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
               setStreamType((prev) => {
                 const exists = prev.find((s) => s.key === deviceKey);
@@ -138,7 +140,7 @@ const VideoCard = ({
                   return [...prev, { type: 'hd', key: deviceKey }];
                 }
               });
-            }}>HD</Button>
+            }} _focus={{ outline: 'none' }}>HD</Button>
           </ButtonGroup>}
           {streamType?.type === 'hd' && (
             <video
@@ -152,7 +154,7 @@ const VideoCard = ({
               onCanPlay={() => videoRef.current?.play().catch(console.warn)}
             />
           )}
-          {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
+          {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : loading ? <Center height={'100%'}><Spinner width={'80px'} height={'80px'} /></Center> : <NoStream />)}
         </Box> :
           <Box width={'100%'} height={'100%'}>
             <video src={src} height={'100%'} width={'100%'} controls />
