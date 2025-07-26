@@ -1,4 +1,5 @@
 import {
+  AspectRatio,
   Badge,
   Box,
   Button,
@@ -17,6 +18,7 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
+  Stack,
   Text,
   useDisclosure,
   VStack,
@@ -74,7 +76,7 @@ const VideoCard2 = ({
       w={"100%"}
       border={"1px"}
       borderColor={"gray.200"}
-      height={'min-content'}
+      height={'100%'}
       borderRadius={"15px"}
       mt={mt}
     >
@@ -95,61 +97,62 @@ const VideoCard2 = ({
           <IconButton icon={<IoIosArrowBack />} colorScheme="gray" onClick={e => handleClickCamera(deviceKey)} variant={'ghost'} />
         </HStack>
       </CardHeader>}
-      <CardBody padding={0}>
-        {!src ? <Box width={'100%'} height={'100%'}>
-          {(((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && haveQuality) && < ButtonGroup
-            dir="ltr"
-            size="sm"
-            isAttached
-            position="absolute"
-            top={top}
-            left="3"
-            zIndex="1"
-            variant="outline"
-            borderRadius={'28px'}
-            colorScheme="gray"
-            p="1"
-          >
-            <Button bgColor={streamType?.type == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
-              setStreamType((prev) => {
-                const exists = prev.find((s) => s.key === deviceKey);
-                if (exists) {
-                  return prev.map((s) =>
-                    s.key === deviceKey ? { ...s, type: 'sd' } : s
-                  );
-                } else {
-                  return [...prev, { type: 'sd', key: deviceKey }];
-                }
-              });
-            }}>SD</Button>
-            <Button bgColor={streamType?.type == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
-              setStreamType((prev) => {
-                const exists = prev.find((s) => s.key === deviceKey);
-                if (exists) {
-                  return prev.map((s) =>
-                    s.key === deviceKey ? { ...s, type: 'hd' } : s
-                  );
-                } else {
-                  return [...prev, { type: 'hd', key: deviceKey }];
-                }
-              });
-            }}>HD</Button>
-          </ButtonGroup>}
+      <CardBody padding={0} as={AspectRatio} maxW='100%' ratio={16 / 9} bgColor={'red'} position={'relative'}>
+        {!src ?
+          <Box as={Stack} align={'center'} justifyContent={'center'} width={'100%'} height={'100%'} bg={'black'}>
+            {(((streamType?.type == 'sd' && image) || (streamType?.type == 'hd')) && haveQuality) && < ButtonGroup
+              dir="ltr"
+              size="sm"
+              isAttached
+              position="absolute"
+              top={'10px'}
+              left="3"
+              zIndex="1"
+              variant="outline"
+              borderRadius={'28px'}
+              colorScheme="gray"
+              p="1"
+            >
+              <Button bgColor={streamType?.type == 'sd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
+                setStreamType((prev) => {
+                  const exists = prev.find((s) => s.key === deviceKey);
+                  if (exists) {
+                    return prev.map((s) =>
+                      s.key === deviceKey ? { ...s, type: 'sd' } : s
+                    );
+                  } else {
+                    return [...prev, { type: 'sd', key: deviceKey }];
+                  }
+                });
+              }}>SD</Button>
+              <Button bgColor={streamType?.type == 'hd' ? 'white' : 'gray'} borderRadius={'28px'} onClick={() => {
+                setStreamType((prev) => {
+                  const exists = prev.find((s) => s.key === deviceKey);
+                  if (exists) {
+                    return prev.map((s) =>
+                      s.key === deviceKey ? { ...s, type: 'hd' } : s
+                    );
+                  } else {
+                    return [...prev, { type: 'hd', key: deviceKey }];
+                  }
+                });
+              }}>HD</Button>
+            </ButtonGroup>}
 
-          {streamType?.type === 'hd' && (
-            <video
-              key="hd-video"
-              ref={videoRef}
-              autoPlay
-              playsInline
-              muted
-              controls
-              width="100%"
-              onCanPlay={() => videoRef.current?.play().catch(console.warn)}
-            />
-          )}
-          {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
-        </Box> :
+            {streamType?.type === 'hd' && (
+              <video
+                key="hd-video"
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                controls
+                width="100%"
+                onCanPlay={() => videoRef.current?.play().catch(console.warn)}
+              />
+            )}
+            {streamType?.type == 'sd' && (image ? <Image width={'100%'} src={`data:image/jpeg;base64,${image}`} alt="پخش زنده" /> : <NoStream />)}
+          </Box> :
           <Box width={'100%'} height={'100%'}>
             <video src={src} height={'100%'} controls />
           </Box>}
