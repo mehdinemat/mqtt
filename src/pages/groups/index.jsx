@@ -15,6 +15,7 @@ import GroupInfo from '../../components/common/groupInfo'
 import OpenFile from '../../components/common/openFile'
 import SimpleTableGroup from '../../components/common/simpleTableGroup'
 import SimpleTableAccount from '../../components/common/simpleTableAccounts'
+import SimpelTableGroup from '../../components/common/simpleTableGroup'
 
 const header = [
   { label: 'نام', key: 'name' },
@@ -66,7 +67,7 @@ const Index = () => {
 
         <TabPanels>
           <TabPanel as={VStack} gap={6} w={'100%'}>
-            <SimpleTableAccount header={header} data={dataGroups} mutate={mutateWall} group={true} />
+            <SimpelTableGroup header={header} data={dataGroups} mutate={mutateWall} group={true} />
 
           </TabPanel>
           {/* <TabPanel>

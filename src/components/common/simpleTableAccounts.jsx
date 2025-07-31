@@ -46,12 +46,12 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
     }
   })
 
-  const { trigger: triggerDeleteWall, isMutating: isMutatingDelete } = useSWRMutation(`groups/`, deleteRequest, {
+  const { trigger: triggerDeleteWall, isMutating: isMutatingDelete } = useSWRMutation(`user/accounts/`, deleteRequest, {
     onSuccess: () => {
       mutate()
     }
   })
-  const { trigger: triggerDevice, isMutating: isMutatingDevice } = useSWRMutation(`groups`, postRequest, {
+  const { trigger: triggerDevice, isMutating: isMutatingDevice } = useSWRMutation(`accounts`, postRequest, {
     onSuccess: () => {
       toast({
         title: 'موفقیت.',
@@ -151,12 +151,13 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
       <Modal isOpen={isOpen} onClose={onClose} size={'4xl'}>
         <ModalOverlay />
         <ModalContent as={'form'} onSubmit={handleSubmit(onSubmitWall)}>
-          <ModalHeader>ویرایش دیوار ویدئویی</ModalHeader>
+          <ModalHeader>افزودن حساب</ModalHeader>
           <ModalBody >
 
             <Tabs >
               <TabList>
-                <Tab>دوربین ها</Tab>
+                <Tab>اطلاعات</Tab>
+                <Tab>مجوز ها</Tab>
               </TabList>
 
               <TabPanels>
@@ -164,30 +165,37 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
 
                   <Grid templateColumns='repeat(2, 1fr)' gap={6} mt={'12px'}>
                     <GridItem>
-                      <VStack w={'100%'} alignItems={'start'} >
-                        <Text color={'gray.900'} fontSize={'16px'} fontWeight={'500'}>گروه یا سایت؟</Text>
-                        <Text color={'gray.600'} fontSize={'14px'} fontWeight={'500'}>گروه‌ها برای جداسازی مفهومی دوربین ها و یا منطقه ‌ها  منطقه ‌ها برای گروه‌بندی دوربین ‌ها از نظر جغرافیایی (بر اساس موقعیت مکانی یکسان)
-                          گروه‌ها می‌توانند دوربین ‌ها ویا منطقه ‌ها را به هر شکلی که نیاز دارید گروه‌بندی کنند. گروه‌ها همچنین انعطاف‌پذیری بهتری در مورد مجوزهای حساب کاربری به شما می‌دهند.</Text>
-                      </VStack>
                       <VStack w={'100%'} alignItems={'start'} fontSize={'16px'} color={'gray.900'} mt={'20px'}>
-                        <Text>اطلاعات گروه</Text>
+                        <Text>اطلاعات کاربر</Text>
+                        <HStack>
+                          <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
+                            <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام</Text>
+                            <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
+                            />
+                          </VStack>
+                          <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
+                            <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام خانوادگی</Text>
+                            <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
+                            />
+                          </VStack>
+                        </HStack>
                         <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نوع گروه</Text>
+                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام کاربری</Text>
                           <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
                           />
                         </VStack>
+                        <HStack>
+                          <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
+                            <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>ایمیل</Text>
+                            <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
+                          </VStack>
+                          <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
+                            <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>رمزعبور</Text>
+                            <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
+                          </VStack>
+                        </HStack>
                         <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نام</Text>
-                          <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
-                          />
-                        </VStack>
-                        <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>توضیحات</Text>
-                          <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }}
-                          />
-                        </VStack>
-                        <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
-                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>آدرس</Text>
+                          <Text fontWeight={'500'} fontSize={'10px'} color={'gray.900'}>نقش</Text>
                           <Input w={'100%'} style={{ boxShadow: '0px 2px 4px 0px #0A0D1414' }} />
                         </VStack>
                         {/* <VStack w={'100%'} alignItems={'start'} mt={'13px'}>
@@ -210,11 +218,11 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
                                 )}
                               />
                               <FormLabel htmlFor='email-alerts' mb='0' mr={0}>
-                                دیوار ویدیویی (فعال/غیرفعال)
+                                حساب کاربری (فعال/غیرفعال)
                               </FormLabel>
                             </FormControl>
                           </HStack>
-                          <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>می توانید به طور موقت یک دیوار ویدیویی را بدون حذف آن غیرفعال کنید</Text>
+                          <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>شما می‌توانید حساب کاربری را بدون حذف موقتاً غیرفعال کنید</Text>
                         </VStack>
                         <VStack w={'100%'} alignItems={'start'} mt={'32px'}>
                           <HStack dir='ltr'>
@@ -232,19 +240,67 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
                                 )}
                               />
                               <FormLabel htmlFor='email-alerts' mb='0' mr={0}>
-                                نمایش فیلتر
+                                اجباری کردن MFA
                               </FormLabel>
                             </FormControl>
                           </HStack>
-                          <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>نمایش یا پنهان کردن فیلتر در بالای ویدئووال</Text>
+                          <Text color={'gray.600'} fontSize={'10px'} fontWeight={'400'}>تنظیم MFA برای کاربر را الزامی می‌کند.</Text>
                         </VStack>
                       </VStack>
                     </GridItem>
                     <GridItem>
-                      <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مثال:</Text>
-                      <Text color={'gray.600'} fontSize={'14px'} fontWeight={'700'}>گروه‌بندی دوربین ‌ها: گروه‌بندی تمام دوربین‌هایی که به تمام صندوق‌های فروشگاهی در منطقه‌های شما اشاره می‌کنند. گروه‌بندی منطقه‌ها: گروه‌بندی تمام منطقه‌ها در ایران یا یک مکان خاص.</Text>
+                      <VStack w={'100%'} alignItems={'start'} fontSize={'16px'} color={'gray.900'}>
+                        <Text fontSize={'16px'} fontWeight={'700'}>نمای کلی مجوزها</Text>
+                        <VStack w={'100%'} alignItems={'start'}>
+                          <HStack mt={'8px'}>
+                            {/* <IconButton icon={}/> */}
+                            <Text fontSize={'14px'} fontWeight={'500'}>دسترسی گروهی</Text>
+                          </HStack>
+                          <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >گروه ۱</Badge>
+                          {/* <Text fontSize={'10px'} fontWeight={'400'}>هیچ گروهی انتخاب نشده است، برای انتخاب یک یا چند گروه، برگه مجوزها را انتخاب کنید.</Text> */}
 
-                      <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'} my={'55px'}>واگذاری سایت (۳)</Text>
+                        </VStack>
+                        <VStack alignItems={'start'}>
+                          <HStack mt={'8px'}>
+                            {/* <IconButton icon={}/> */}
+                            <Text fontSize={'14px'} fontWeight={'500'}>دسترسی منطقه</Text>
+                          </HStack>
+                          <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >منطقه ۱</Badge>
+
+                          <HStack>
+                            {
+                              dataDevice?.filter((item) => (data?.[0]?.devices?.includes(item?.key)))?.map((cam) => (
+                                <Button variant={'outline'} colorScheme='gray' size={'sm'}>{cam?.analytics?.[0]?.cameraname}</Button>
+                              ))
+                            }
+                          </HStack>
+                        </VStack>
+                        <VStack w={'100%'} alignItems={'start'}>
+                          <HStack mt={'8px'}>
+                            {/* <IconButton icon={}/> */}
+                            <Text fontSize={'14px'} fontWeight={'500'}>دسترسی دوربین</Text>
+                          </HStack>
+                          <Grid templateColumns='repeat(5, 1fr)' gap={6} mt={'12px'}>
+                            <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >دوربین ۱</Badge>
+                            <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >دوربین ۱</Badge>
+                            <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >دوربین ۱</Badge>
+                            <Badge variant={'outline'} px={'13px'} borderRadius={'10px'} py={'4px'} boxShadow={'none'} border={'1px'} borderColor={'gray.200'} >دوربین ۱</Badge>
+                          </Grid>
+                          {/* <Text fontSize={'10px'} fontWeight={'400'}>هیچ گروهی انتخاب نشده است، برای انتخاب یک یا چند گروه، برگه مجوزها را انتخاب کنید.</Text> */}
+
+                        </VStack>
+                      </VStack>
+                    </GridItem>
+                  </Grid>
+                </TabPanel>
+
+                <TabPanel>
+                  <VStack w={'100%'} alignItems={'start'} mt={'17px'}>
+                    <Text color={'gray.600'} fontSize={'14px'} fontWeight={'500'}>مجوزهای کاربر را در زیر اختصاص دهید. هر گروه، منطقه یا دوربینی را که برای این حساب کاربری قابل دسترسی خواهد بود، انتخاب کنید:</Text>
+                  </VStack>
+                  <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'32px'}>
+                    <GridItem>
+                      <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی گروه</Text>
                       <Controller
                         name="cameras"
                         control={control}
@@ -258,8 +314,40 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
                         )}
                       />
                     </GridItem>
+                    <GridItem>
+                      <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>مدیریت دسترسی به منطقه (۱)</Text>
+                      <Controller
+                        name="cameras"
+                        control={control}
+                        render={({ field }) => (
+                          <MultiSelectComboBox
+                            data={[]}
+                            options={options}
+                            value={field.value}
+                            onChange={field.onChange}
+                          />
+                        )}
+                      />
+                    </GridItem>
+                    <GridItem>
+                      <Text color={'gray.900'} fontSize={'16px'} fontWeight={'700'}>دسترسی به دوربین (۵)</Text>
+                      <Controller
+                        name="cameras"
+                        control={control}
+                        render={({ field }) => (
+                          <MultiSelectComboBox
+                            data={[]}
+                            options={options}
+                            value={field.value}
+                            onChange={field.onChange}
+                          />
+                        )}
+                      />
+                    </GridItem>
                   </Grid>
                 </TabPanel>
+
+
               </TabPanels>
             </Tabs>
 
@@ -269,11 +357,11 @@ export default function SimpleTableAccount({ header, tableList, data, mutate, gr
             <Button variant='outline' colorScheme='gray' onClick={onClose}>لغو تغییرات</Button>
             <Button bgColor='#335CFF' mr={3} type='submit' isLoading={isMutatingDevice}>
               اعمال تغییرات
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
-    
-</TableContainer>
-  );            
+            </Button >
+          </ModalFooter >
+        </ModalContent >
+      </Modal >
+
+    </TableContainer >
+  )
 }
