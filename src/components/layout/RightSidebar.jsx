@@ -33,7 +33,7 @@ const list = [
       { icon: CiLocationOn, label: 'منطقه ها', link: '/area' },
       { icon: BsPin, label: 'گروه ها', link: '/groups' },
       { icon: BsPin, label: 'حساب ها', link: '/accounts' },
-      { icon: CiSettings, label: 'تنظیمات', link: '/settings?type=1' }
+      { icon: CiSettings, label: 'تنظیمات', link: '/settings' }
     ]
   },
 ]

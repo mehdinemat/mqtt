@@ -73,7 +73,7 @@ const Index = () => {
 
   const [searchParams] = useSearchParams();
 
-  const type = searchParams.get('type');
+  const type = searchParams.get('type') || 1;
 
   useEffect(() => {
     console.log(dataProfile?.user)
