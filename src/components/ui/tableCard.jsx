@@ -57,9 +57,9 @@ const TableCard = ({ data }) => {
                 borderTopRightRadius="8px"
                 borderBottomRightRadius="8px" fontSize={'14px'}>نام</Th>
               <Th fontSize={'14px'}>آخرین فعالیت</Th>
-              <Th color="gray.700"
+              {/* <Th color="gray.700"
                 borderTopLeftRadius="8px"
-                borderBottomLeftRadius="8px" fontSize={'14px'}>وضعیت</Th>
+                borderBottomLeftRadius="8px" fontSize={'14px'}>وضعیت</Th> */}
             </Tr>
           </Thead>
           <Tbody>
@@ -67,7 +67,7 @@ const TableCard = ({ data }) => {
               data?.map((item) => (
                 <Tr>
                   <Td ><Text fontSize={'14px'} >{toPersianDigits(item?.analytics?.[0]?.cameraname)}</Text></Td>
-                  <Td color={'gray.600'}>millimetres (mm)</Td>
+                  {/* <Td color={'gray.600'}>millimetres (mm)</Td> */}
                   <Td >{localizeTimeUnits(toPersianDigits(item?.analytics?.[0]?.uptime))}</Td>
                 </Tr>
               ))
