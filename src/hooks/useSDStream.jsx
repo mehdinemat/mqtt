@@ -37,7 +37,6 @@ export function useSDStream({
       publish(topic, payload, { qos: 2, retain: false });
     };
 
-    // Start polling every 2 seconds
     timerRef.current = setInterval(sendRequest, 1000);
 
     client.subscribe(`kerberos/hub/` + cloudKey);
