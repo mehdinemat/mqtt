@@ -1,7 +1,7 @@
 import { Grid } from "@chakra-ui/react";
 import React, { useState } from "react";
 import SearchLiveBar from "../../components/common/searchLiveBar";
-import VideoCard from "../../components/ui/VideoCard"; // unified component
+import VideoCard from "../../components/ui/videoCard";
 import { StringParam, useQueryParams, withDefault } from "use-query-params";
 import useSWR from "swr";
 import toPersianDigits from "../../components/common/PersianNumberConverter";
