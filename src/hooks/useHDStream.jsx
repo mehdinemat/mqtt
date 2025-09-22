@@ -7,7 +7,7 @@ const useHDStream = ({
   enabled = false,
   deviceKey,
   cloudKey,
-  changeStatus = () => {},
+  changeStatus = () => { },
   encrypted = false,
   profile = null,
 }) => {
@@ -25,24 +25,24 @@ const useHDStream = ({
   useEffect(() => {
     if (!enabled || !connected || !client) {
       if (pcRef.current) {
-        try { pcRef.current.close(); } catch (e) {}
+        try { pcRef.current.close(); } catch (e) { }
         pcRef.current = null;
       }
       setStatus("stopped");
       try {
         changeStatus(deviceKey, "stopped");
       } catch (e) {
-        try { changeStatus("stopped"); } catch (_) {}
+        try { changeStatus("stopped"); } catch (_) { }
       }
       return;
     }
 
     try {
-      try { changeStatus(deviceKey, "pending"); } catch (e) { try { changeStatus("pending"); } catch (_) {} }
-    } catch (_) {}
+      try { changeStatus(deviceKey, "pending"); } catch (e) { try { changeStatus("pending"); } catch (_) { } }
+    } catch (_) { }
 
     const turnServer = `turn:${getConfig()?.turn}`;
-    const stunServer = "stun:turn2.ibagher.ir:8443";
+    const stunServer = `stun:${getConfig()?.stun}`;
 
     const config = {
       iceServers: [
@@ -67,7 +67,7 @@ const useHDStream = ({
     pc.onconnectionstatechange = () => {
       const newState = pc.connectionState;
       setStatus(newState);
-      try { changeStatus(deviceKey, newState); } catch (e) { try { changeStatus(newState); } catch (_) {} }
+      try { changeStatus(deviceKey, newState); } catch (e) { try { changeStatus(newState); } catch (_) { } }
       if (newState === "failed") {
         try { pc.restartIce(); } catch (e) { /* ignore */ }
       }
@@ -122,7 +122,7 @@ const useHDStream = ({
             try {
               decoded = atob(remoteSdp);
             } catch (e2) {
-              decoded = remoteSdp; 
+              decoded = remoteSdp;
             }
           }
           pc.setRemoteDescription({ type: "answer", sdp: decoded })
@@ -179,7 +179,7 @@ const useHDStream = ({
 
     negotiate();
     setStatus("connecting");
-    try { changeStatus(deviceKey, "connecting"); } catch (e) { try { changeStatus("connecting"); } catch (_) {} }
+    try { changeStatus(deviceKey, "connecting"); } catch (e) { try { changeStatus("connecting"); } catch (_) { } }
 
     return () => {
       try {
@@ -187,10 +187,10 @@ const useHDStream = ({
           pcRef.current.close();
           pcRef.current = null;
         }
-      } catch (err) {}
+      } catch (err) { }
       client.off("message", handleMessage);
       setStatus("stopped");
-      try { changeStatus(deviceKey, "stopped"); } catch (e) { try { changeStatus("stopped"); } catch (_) {} }
+      try { changeStatus(deviceKey, "stopped"); } catch (e) { try { changeStatus("stopped"); } catch (_) { } }
     };
   }, [client, connected, enabled, deviceKey, cloudKey, publish, changeStatus]);
 

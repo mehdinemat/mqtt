@@ -4,20 +4,20 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { MqttProvider } from "./contexts/mqtt.jsx";
 import theme from "./theme";
-import { loadConfig } from './config.jsx';
+import { getConfig, loadConfig } from './config.jsx';
 
 import "./index.css";
 
 loadConfig().then(() => {
   createRoot(document.getElementById("root")).render(
     <MqttProvider
-      cloudKey="AKIAxxxxxxG5Q"
+      cloudKey={getConfig()?.cloudKey}
       brokerUrl="wss://mqtt.k.ibagher.ir/mqtt"
       config={{
         username: "",
         password: "",
         clean: true,
-        clientId: "AKIAxxxxxxG5Q" + generate(),
+        clientId: `${getConfig()?.clientId}` + generate(),
       }}
     >
       <ChakraProvider theme={theme}>
