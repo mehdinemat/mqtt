@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { useMqtt } from "../contexts/mqtt";
+import { getConfig } from "../config";
 
 const useHDStream = ({
   enabled = false,
@@ -40,7 +41,7 @@ const useHDStream = ({
       try { changeStatus(deviceKey, "pending"); } catch (e) { try { changeStatus("pending"); } catch (_) {} }
     } catch (_) {}
 
-    const turnServer = "turn:turn2.ibagher.ir:8443";
+    const turnServer = `turn:${getConfig()?.turn}`;
     const stunServer = "stun:turn2.ibagher.ir:8443";
 
     const config = {

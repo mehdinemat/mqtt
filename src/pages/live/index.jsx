@@ -36,7 +36,6 @@ const Index = () => {
         setFilters={setFilters}
         setSearch={setSearch}
       />
-
       <StreamProvider
         cloudKey="AKIAxxxxxxG5Q"
         devices={devices}

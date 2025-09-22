@@ -5,6 +5,7 @@ import useSWRMutation from "swr/mutation";
 import axios from 'axios'
 import { baseUrl } from "../lib/api";
 import { useForm } from 'react-hook-form';
+import { getConfig } from '../config';
 
 
 
@@ -14,7 +15,7 @@ const postRequest = (url, { arg }) => {
 
 const Login = () => {
 
-
+  console.log(getConfig()?.CDN_BASE_URL)
   const { trigger: triggerLogin, isLoading: isLoadingLogin, data } = useSWRMutation('login', postRequest)
 
   const { register: registerLogin, setValue: setValueLogin, getValues: getValuesLogin, control, handleSubmit } = useForm()
