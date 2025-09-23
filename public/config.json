@@ -1,7 +1,7 @@
 {
-  "TURN_URL": "172.20.0.69:8443",
+  "turn": "172.20.0.69:8443",
   "stun": "turn2.ibagher.ir:8443",
-  "CLIENT_ID": "AKIAxxxxxxG5Q",
-  "CLOUD_KEY": "K6rRLBI1xxxCk3C1H",
-  "MQTT_URL": "wss://mqtt.k.ibagher.ir/mqtt"
+  "clientId": "AKIAxxxxxxG5Q",
+  "cloudKey": "K6rRLBI1xxxCk3C1H",
+  "brokerUrl": "wss://mqtt.k.ibagher.ir/mqtt"
 }

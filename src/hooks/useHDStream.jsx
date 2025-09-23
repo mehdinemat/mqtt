@@ -41,7 +41,7 @@ const useHDStream = ({
       try { changeStatus(deviceKey, "pending"); } catch (e) { try { changeStatus("pending"); } catch (_) { } }
     } catch (_) { }
 
-    const turnServer = `turn:${getConfig()?.TURN_URL}`;
+    const turnServer = `turn:${getConfig()?.turn}`;
     const stunServer = `stun:${getConfig()?.stun}`;
 
     const config = {
