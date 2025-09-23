@@ -12,7 +12,7 @@ loadConfig().then(() => {
   createRoot(document.getElementById("root")).render(
     <MqttProvider
       cloudKey={getConfig()?.cloudKey}
-      brokerUrl="wss://mqtt.k.ibagher.ir/mqtt"
+      brokerUrl={getConfig()?.brokerUrl}
       config={{
         username: "",
         password: "",
