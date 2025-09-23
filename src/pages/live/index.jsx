@@ -6,6 +6,7 @@ import { StringParam, useQueryParams, withDefault } from "use-query-params";
 import useSWR from "swr";
 import toPersianDigits from "../../components/common/PersianNumberConverter";
 import { StreamProvider } from "../../contexts/StreamProvider";
+import { getConfig } from "../../config";
 
 const Index = () => {
   const [search, setSearch] = useState("");
@@ -37,7 +38,7 @@ const Index = () => {
         setSearch={setSearch}
       />
       <StreamProvider
-        cloudKey="AKIAxxxxxxG5Q"
+        cloudKey={getConfig()?.cloudKey}
         devices={devices}
         pollInterval={2000}
       >
@@ -60,7 +61,7 @@ const Index = () => {
                   streamType={currentStream}
                   setStreamType={setStreamType}
                   col={filters?.group_filter}
-                  cloudKey="AKIAxxxxxxG5Q"
+                  cloudKey={getConfig()?.cloudKey}
                 />
               );
             })

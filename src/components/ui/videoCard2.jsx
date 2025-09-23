@@ -31,6 +31,7 @@ import VideoLiveLeftSidebar from "../common/videoLiveLeftSidebar";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import NoStream from "../common/noStream";
+import { getConfig } from "../../config";
 
 const VideoCard2 = ({
   deviceKey = '',
@@ -47,7 +48,7 @@ const VideoCard2 = ({
 
   const { videoRef, status: statusHD } = useHDStream({
     deviceKey: deviceKey,
-    cloudKey: "AKIAxxxxxxG5Q",
+    cloudKey: getConfig()?.cloudKey,
     changeStatus: console.log,
     encrypted: false,
     profile: null,
@@ -55,7 +56,7 @@ const VideoCard2 = ({
 
   const { image, status: statusSD } = useSDStream({
     deviceKey: deviceKey,
-    cloudKey: "AKIAxxxxxxG5Q",
+    cloudKey: getConfig()?.cloudKey,
     changeStatus: console.log,
     encrypted: false,
     profile: null,

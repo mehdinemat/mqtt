@@ -15,7 +15,6 @@ const postRequest = (url, { arg }) => {
 
 const Login = () => {
 
-  console.log(getConfig()?.CDN_BASE_URL)
   const { trigger: triggerLogin, isLoading: isLoadingLogin, data } = useSWRMutation('login', postRequest)
 
   const { register: registerLogin, setValue: setValueLogin, getValues: getValuesLogin, control, handleSubmit } = useForm()

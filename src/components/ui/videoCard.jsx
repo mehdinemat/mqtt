@@ -24,6 +24,7 @@ import toPersianDigits from "../common/PersianNumberConverter";
 import { useStreamImage } from "../../contexts/StreamProvider";
 import useHDStream from "../../hooks/useHDStream";
 import { useNavigate } from "react-router-dom";
+import { getConfig } from "../../config";
 
 const VideoCard = ({
   deviceKey,
@@ -38,7 +39,7 @@ const VideoCard = ({
   details,
   haveQuality = true,
   src = "",
-  cloudKey = "AKIAxxxxxxG5Q", 
+  cloudKey = getConfig()?.cloudKey, 
 }) => {
   const navigate = useNavigate();
   const image = useStreamImage(deviceKey);

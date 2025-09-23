@@ -1,9 +1,10 @@
+import { getConfig } from "./config";
 import useHDStream from "./hooks/useHDStream";
 
 export default function App() {
   const { videoRef, status } = useHDStream({
     deviceKey: "QekKBQUbBIWVagiCElxwpWYMpBGASo",
-    cloudKey: "AKIAxxxxxxG5Q",
+    cloudKey: getConfig()?.cloudKey,
     changeStatus: console.log,
     encrypted: false,
     profile: null,
