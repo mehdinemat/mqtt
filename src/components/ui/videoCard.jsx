@@ -50,7 +50,6 @@ const VideoCard = ({
     deviceKey,
     cloudKey,
     changeStatus: (d, s) => {
-      console.log("HD status", d, s);
     },
   });
 
